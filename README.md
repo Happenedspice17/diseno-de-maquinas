@@ -9,27 +9,30 @@
   Ian Carlo Olivares Chávez · Carlos Emiliano Escamilla Garibay · Manuel Harari López
 </p>
 
-<p align="center">
-  <a href="entregables/07_Catalogo/AXIS-60_Technical_Catalog_Team3.pdf"><img src="https://img.shields.io/badge/📘_Catálogo_técnico-PDF-ee6a1f?style=for-the-badge" alt="Catálogo técnico PDF"></a>
-  <a href="entregables/03_V3_Prototipo/Planos_V3_C2.pdf"><img src="https://img.shields.io/badge/📐_Planos-15_hojas-16191d?style=for-the-badge" alt="Planos"></a>
-  <a href="entregables/03_V3_Prototipo/Memoria_calculo_V3_V4.pdf"><img src="https://img.shields.io/badge/🧮_Memoria_de_cálculo-PDF-16191d?style=for-the-badge" alt="Memoria de cálculo"></a>
-  <a href="entregables/03_V3_Prototipo/Manual_armado_V3.pdf"><img src="https://img.shields.io/badge/🔧_Manual_de_armado-PDF-16191d?style=for-the-badge" alt="Manual de armado"></a>
-</p>
-
-<p align="center">
-  <img src="https://img.shields.io/badge/CAD-CadQuery-2b6cb0" alt="CadQuery">
-  <img src="https://img.shields.io/badge/impresión-PLA_·_Bambu_Lab_A2L-3c8d2f" alt="PLA">
-  <img src="https://img.shields.io/badge/herramienta-Dremel_8250-c53030" alt="Dremel 8250">
-  <img src="https://img.shields.io/badge/estado-V3_prototipo_·_V4_en_CAD-ee6a1f" alt="Estado">
-</p>
-
 ---
 
-Prensa de banco que convierte un **Dremel 8250** en un taladro vertical de verdad. El carro corre **60 mm sobre un riel de bolas MGN9H**, lo mueve un **doble piñón–cremallera** con volante de R60 y tiene un **tope de profundidad** para repetir la misma profundidad barreno tras barreno. La base va rellena de cemento para darle masa y estabilidad.
+Prensa de banco que convierte un **Dremel 8250** en un taladro vertical. Tiene **60 mm de carrera** sobre un riel de bolas, avanza con un **doble piñón–cremallera**, lleva un **tope de profundidad** y la base va **rellena de cemento** para darle estabilidad.
 
-## 📘 Catálogo técnico final
+## 👉 Lo más importante (un clic)
 
-> **[`entregables/07_Catalogo/AXIS-60_Technical_Catalog_Team3.pdf`](entregables/07_Catalogo/AXIS-60_Technical_Catalog_Team3.pdf)** — 6 páginas en inglés, según la rúbrica del proyecto final.
+| Quiero ver… | Abrir |
+|---|---|
+| ⭐ **El catálogo técnico final** (entrega final, 6 páginas, inglés) | **[Abrir catálogo PDF](entregables/07_Catalogo/AXIS-60_Technical_Catalog_Team3.pdf)** |
+| La presentación de la evolución V1 → V4 | [Abrir presentación PDF](entregables/01_Presentacion/Prensa_Dremel_Evolucion_V1-V4.pdf) |
+| El reporte de avance 3 | [Abrir reporte PDF](entregables/02_Reporte_Avance3/Equipo_03_Avance_03_Taladro_de_banco.pdf) |
+| Los planos de fabricación (15 hojas) | [Abrir planos PDF](entregables/03_V3_Prototipo/Planos_V3_C2.pdf) |
+| Los cálculos (engranes, eje, fuerzas) | [Abrir memoria de cálculo PDF](entregables/03_V3_Prototipo/Memoria_calculo_V3_V4.pdf) |
+| Cómo se arma, paso a paso | [Abrir manual de armado PDF](entregables/03_V3_Prototipo/Manual_armado_V3.pdf) |
+| La lista de piezas y su costo | [Abrir BOM (Excel)](entregables/03_V3_Prototipo/BOM_Prensa_Dremel_C2.xlsx) |
+| Las piezas para imprimir en 3D | [Carpeta de STL](entregables/03_V3_Prototipo/STL) |
+| El modelo 3D completo (SolidWorks, Fusion, etc.) | [Carpeta de STEP](entregables/03_V3_Prototipo/STEP) |
+| Las fotos de la V2 | [Carpeta de fotos](entregables/05_V2_Fotos) |
+| La versión industrial en metal (V4) | [Renders de la V4](entregables/04_V4_Industrial/Renders) |
+
+> **¿Cómo descargar un archivo?** Haz clic en el enlace. GitHub abre una vista previa; arriba a la derecha está el botón **⬇ Download** (o los tres puntos **⋯ → Download**).
+> **¿Quieres todo de una vez?** Arriba de esta página: botón verde **`<> Code` → Download ZIP**.
+
+## 📘 Vista previa del catálogo
 
 <table>
   <tr>
@@ -42,92 +45,86 @@ Prensa de banco que convierte un **Dremel 8250** en un taladro vertical de verda
   </tr>
 </table>
 
+<sub>Haz clic en cualquier página para abrir el PDF.</sub>
+
 ## ⚙️ Números clave
 
-| | Valor | Origen |
-|---|---|---|
-| Carrera | **60 mm** | CAD |
-| Avance por vuelta del volante | **169.6 mm** → la carrera completa en **127°** | Cálculo |
-| Ventaja mecánica | **2.22×** → 150 N en la perilla ≈ **333 N** en la broca | Cálculo |
-| Tope de profundidad | **0–48 mm** | CAD |
-| Guía | Riel de bolas **MGN9H** | Fabricante |
-| Eje | Hexagonal **½"** · factor de seguridad ≈ 7 | Cálculo |
-| Esfuerzo en el diente (Lewis) | **14.4 MPa** contra 15 MPa admisibles en PLA | Cálculo |
-| Envolvente | **240 × 280 × 354 mm** · garganta de 105 mm | CAD |
-| Fuerza de volteo | +3.9 N por cada kg de relleno en la base | Cálculo |
+| | Valor |
+|---|---|
+| Carrera | **60 mm** |
+| Una vuelta del volante baja | **169.6 mm** (la carrera completa se recorre en **127°**) |
+| Fuerza en la broca | **≈ 333 N** empujando con 150 N en la perilla (**2.22×**) |
+| Tope de profundidad | **0–48 mm**, ajustable |
+| Guía | Riel de bolas **MGN9H** |
+| Tamaño | **240 × 280 × 354 mm** |
+| Herramienta | **Dremel 8250** (hasta 30 000 rpm) |
 
-> Los valores marcados *Cálculo* o *CAD* pasan a *Medido* en el catálogo en cuanto se llenen en `MEASURED` (ver [cómo regenerar](#-regenerar)).
-
-## 🧭 Evolución V1 → V4
+## 🧭 Las 4 versiones
 
 <table>
   <tr>
-    <td align="center" width="25%"><img src="docs/img/v1.png" width="190"><br><b>V1</b> · Concepto<br><sub>Solo CAD</sub></td>
-    <td align="center" width="25%"><img src="docs/img/v2.png" width="190"><br><b>V2</b> · Palanca con rodillos<br><sub>Impresa · falló</sub></td>
-    <td align="center" width="25%"><img src="docs/img/v3.png" width="190"><br><b>V3</b> · Doble piñón–cremallera<br><sub><b>Prototipo actual</b> · PLA</sub></td>
-    <td align="center" width="25%"><img src="docs/img/v4.png" width="190"><br><b>V4</b> · Industrial en metal<br><sub>CAD · hierro fundido y Al</sub></td>
+    <td align="center" width="25%"><img src="docs/img/v1.png" width="190"><br><b>V1</b> · Concepto<br><sub>Solo en computadora</sub></td>
+    <td align="center" width="25%"><img src="docs/img/v2.png" width="190"><br><b>V2</b> · Palanca<br><sub>Se imprimió y falló</sub></td>
+    <td align="center" width="25%"><img src="docs/img/v3.png" width="190"><br><b>V3</b> · Piñón–cremallera<br><sub><b>Prototipo actual</b> (PLA)</sub></td>
+    <td align="center" width="25%"><img src="docs/img/v4.png" width="190"><br><b>V4</b> · Industrial<br><sub>En metal, solo CAD</sub></td>
   </tr>
 </table>
 
-| Versión | Qué cambió | Por qué |
-|---|---|---|
-| **V1** | Primer concepto | Explorar la arquitectura |
-| **V2** | Palanca con ranura y rodillos, Dremel 3300 | Faltaron barrenos y anclajes de resortes; la ranura quedó débil |
-| **V3** | Doble piñón–cremallera, eje hex ½", riel MGN9H, Dremel 8250 | Carrera guiada sin juego y fuerza constante en toda la carrera |
-| **V4** | Base de hierro fundido, cabezal de Al fundido, engranes de 1045 tallados | Versión para producción en serie |
-
-La historia completa de cada decisión está en [`docs/HISTORIA.md`](docs/HISTORIA.md).
+Por qué se cambió cada cosa: [docs/HISTORIA.md](docs/HISTORIA.md)
 
 ## 🔩 Detalles
 
 <table>
   <tr>
     <td align="center" width="25%"><img src="docs/img/mecanismo.png" width="190"><br><sub>Mecanismo en corte</sub></td>
-    <td align="center" width="25%"><img src="docs/img/explosionado.png" width="190"><br><sub>Explosionado</sub></td>
-    <td align="center" width="25%"><img src="docs/img/engrane.png" width="190"><br><sub>Piñón Z18 m3 con nervaduras</sub></td>
+    <td align="center" width="25%"><img src="docs/img/explosionado.png" width="190"><br><sub>Vista explosionada</sub></td>
+    <td align="center" width="25%"><img src="docs/img/engrane.png" width="190"><br><sub>Piñón con nervaduras</sub></td>
     <td align="center" width="25%"><img src="docs/img/cautin.png" width="190"><br><sub>Accesorio: buje para cautín</sub></td>
   </tr>
 </table>
 
-## 📦 Entregables
+## 📄 Documentos de texto
 
-| Carpeta | Contenido |
-|---|---|
-| [`01_Presentacion`](entregables/01_Presentacion) | Evolución V1→V4 (PPTX y PDF) |
-| [`02_Reporte_Avance3`](entregables/02_Reporte_Avance3) | Reporte de avance 3 (DOCX y PDF) |
-| [`03_V3_Prototipo`](entregables/03_V3_Prototipo) | Planos (15 hojas), manual de armado, memoria de cálculo, BOM, STEP, 17 STL y renders |
-| [`04_V4_Industrial`](entregables/04_V4_Industrial) | STEP, renders y CAD de la versión en metal |
-| [`05_V2_Fotos`](entregables/05_V2_Fotos) | Fotos del prototipo V2 |
-| [`06_Accesorio_Cautin`](entregables/06_Accesorio_Cautin) | Buje del cautín (STL final), versiones descartadas y renders |
-| [`07_Catalogo`](entregables/07_Catalogo) | **Catálogo técnico final AXIS-60**; la versión anterior está en `version_anterior/` |
-| [`STEP_engrane_cremallera`](entregables/STEP_engrane_cremallera) | STEP del piñón y de la cremallera |
+- [Especificaciones y cálculos clave](docs/ESPECIFICACIONES.md)
+- [Historia del diseño](docs/HISTORIA.md)
+- [Lo que falta por hacer](docs/PENDIENTES.md)
+- [Guion para el video](docs/GUIA_VIDEO.md)
 
-## 🗂️ Estructura del repo
+## 🚧 Falta
+
+- Fotos de la V3 armada y funcionando.
+- Mediciones reales: peso, carrera, juego y fuerza del resorte.
+- Pesar la base: la placa del CAD solo cabe ≈ 2.4 kg de mortero, no 5 kg.
+
+---
+
+<details>
+<summary><b>🛠️ Para el equipo: cómo regenerar archivos</b> (clic para abrir)</summary>
+
+### Estructura
 
 ```
 cad/            modelos CadQuery: v3/ (prototipo), v4/ (metal), cautin/, catalogo/, referencia/
 catalog/        generador del catálogo AXIS-60 (HTML → PDF), img/ y photos/
-docs/           ESPECIFICACIONES · HISTORIA · PENDIENTES · GUIA_VIDEO
+docs/           ESPECIFICACIONES · HISTORIA · PENDIENTES · GUIA_VIDEO · img/
 docs_fuente/    generadores del reporte, memoria, BOM, presentación y manual
 entregables/    todo lo que se entrega, ya generado
 insumos/        fotos reales y rúbricas del curso
 render/         visor three.js para los renders
 ```
 
-Para entender el proyecto, empieza por [`docs/ESPECIFICACIONES.md`](docs/ESPECIFICACIONES.md), sigue con [`docs/HISTORIA.md`](docs/HISTORIA.md) y termina con [`docs/PENDIENTES.md`](docs/PENDIENTES.md). Las coordenadas y las reglas de diseño están en [`CLAUDE.md`](CLAUDE.md).
+Contexto técnico, coordenadas y reglas de diseño: [CLAUDE.md](CLAUDE.md).
 
-## 🔁 Regenerar
-
-**Catálogo.** Se genera con Chrome o Edge en modo headless y solo necesita `pillow`:
+### Catálogo
 
 ```bash
 python catalog/build_catalog.py   # → entregables/07_Catalogo/AXIS-60_Technical_Catalog_Team3.pdf
 ```
 
-- **Mediciones:** se llenan en el diccionario `MEASURED`, al inicio del script (peso total, carrera, juego, fuerza del resorte…). Cada valor medido cambia su etiqueta a *Measured*.
-- **Fotos reales:** pon `hero.jpg`, `operation.jpg` y `base.jpg` en `catalog/photos/`. Reemplazan a los renders en esas posiciones.
+- **Mediciones:** se llenan en el diccionario `MEASURED`, al inicio del script; cada dato medido cambia su etiqueta a *Measured*.
+- **Fotos reales:** pon `hero.jpg`, `operation.jpg` y `base.jpg` en `catalog/photos/`; reemplazan a los renders en esas posiciones.
 
-**Modelo CAD y documentos:**
+### CAD y documentos
 
 ```bash
 pip install cadquery trimesh manifold3d numpy pillow reportlab python-docx openpyxl playwright
@@ -139,10 +136,4 @@ python cad/v3/sweep.py                  # interferencias en 7 posiciones
 python cad/cautin/buje_cautin.py 21.0 buje.stl
 ```
 
-## 🚧 Pendientes
-
-- Fotos del prototipo V3 armado y funcionando.
-- Mediciones reales: peso total, peso de la base, carrera, juego y fuerza del resorte.
-- Aclarar la masa de la base: la placa del CAD (18 mm) cabe ≈ 2.4 kg de mortero, no 5 kg.
-
-Detalle en [`docs/PENDIENTES.md`](docs/PENDIENTES.md).
+</details>
