@@ -102,7 +102,6 @@ Por qué se cambió cada cosa: [docs/HISTORIA.md](docs/HISTORIA.md)
 
 - [Especificaciones y cálculos clave](docs/ESPECIFICACIONES.md)
 - [Historia del diseño](docs/HISTORIA.md)
-- [Lo que falta por hacer](docs/PENDIENTES.md)
 - [Guion para el video](docs/GUIA_VIDEO.md)
 
 ---
