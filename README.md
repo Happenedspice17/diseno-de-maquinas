@@ -105,10 +105,6 @@ Por qué se cambió cada cosa: [docs/HISTORIA.md](docs/HISTORIA.md)
 - [Lo que falta por hacer](docs/PENDIENTES.md)
 - [Guion para el video](docs/GUIA_VIDEO.md)
 
-## 🚧 Pendientes
-
-Lo que queda por hacer está en [docs/PENDIENTES.md](docs/PENDIENTES.md).
-
 ---
 
 <details>
