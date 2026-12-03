@@ -1,0 +1,19 @@
+PRENSA DE PRECISION PARA DREMEL - EQUIPO 3 - DISENO DE MAQUINAS
+Ian Carlo Olivares Chavez · Carlos Emiliano Escamilla Garibay · Manuel Harari Lopez
+
+01_Presentacion      Presentacion de la evolucion V1 -> V4 (PowerPoint y PDF)
+02_Reporte_Avance3   Reporte del avance 3 (Word y PDF)
+03_V3_Prototipo      Version impresa en PLA (doble pinon-cremallera, Dremel 8250)
+   Planos_V3_C2.pdf          15 planos con cotas y tolerancias criticas
+   Manual_armado_V3.pdf      Manual de armado detallado (14 pasos)
+   Memoria_calculo_V3_V4.pdf Memoria de calculo de la V3 y de la V4 industrial (seccion 10)
+   BOM_Prensa_Dremel_C2.xlsx Lista de materiales y tornilleria
+   STEP/                     Ensamble arriba y abajo
+   STL/                      17 piezas en orientacion de impresion (P01-P17)
+   Renders/                  Imagenes del ensamble y del manual
+   CAD_fuente/               Modelo parametrico CadQuery y revision de interferencias
+04_V4_Industrial     Version industrial en metal (fundicion, CNC, engranes tallados)
+   STEP/                     Ensamble arriba y abajo
+   Renders/                  Imagenes
+   CAD_fuente/               Modelo parametrico y revision de interferencias
+05_V2_Fotos          Fotos del prototipo fisico V2 (palanca con ranura)

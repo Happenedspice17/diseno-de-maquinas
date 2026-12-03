@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>AXIS-60 Technical Catalog</title><style>
+@page { size: A4; margin: 0 }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact }
+html, body { margin: 0; padding: 0; background: #888 }
+body { font-family: 'Segoe UI', sans-serif; color: #16191d; font-size: 8.6pt; line-height: 1.38 }
+.page { width: 210mm; height: 297mm; background: #fff; position: relative; overflow: hidden; padding: 13mm 14mm 16mm; page-break-after: always; margin: 0 auto }
+h1, h2, h3, .kick, .pnum, .sv, .kpis b, .dfa b, .pv, .an, .rs b { font-family: 'Bahnschrift', 'Segoe UI', sans-serif }
+h2 { font-size: 21pt; margin: 0; font-weight: 700; letter-spacing: -.2pt; line-height: 1.05 }
+h3 { font-size: 10.5pt; margin: 3mm 0 1.2mm; font-weight: 700 }
+h3.rule { border-top: 2px solid #16191d; padding-top: 1.6mm; margin-top: 2mm }
+p { margin: 0 0 1.6mm }
+ul { margin: 0; padding-left: 4mm } li { margin-bottom: 1mm }
+ul.tight li { margin-bottom: .6mm }
+.kick { font-size: 7.6pt; letter-spacing: 1.6pt; text-transform: uppercase; color: #ee6a1f; font-weight: 700 }
+.ph { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid #16191d; padding-bottom: 2.5mm; margin-bottom: 4mm }
+.pnum { font-size: 34pt; font-weight: 700; color: #ee6a1f; line-height: .9 }
+.pf { position: absolute; left: 14mm; right: 14mm; bottom: 8mm; display: flex; justify-content: space-between; font-size: 6.8pt; color: #5d6673; border-top: 1px solid #d9dde2; padding-top: 1.8mm }
+.pf b { color: #ee6a1f }
+.g2 { display: grid; gap: 6mm } .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm }
+.fig { position: relative } .fig svg { width: 100%; display: block } .fig.center { margin: 0 auto }
+.chip { position: absolute; top: 0; left: 0; font-size: 6pt; letter-spacing: .6pt; text-transform: uppercase; font-weight: 700; background: #eef0f2; color: #5d6673; padding: .6mm 1.6mm; border-radius: 1mm; z-index: 2 }
+.chip.dark { background: rgba(22,25,29,.82); color: #fff; top: 2mm; left: 2mm }
+.cap { font-size: 7pt; color: #5d6673; margin-top: 1mm } .cap.center { text-align: center }
+.cap-t { font-family: 'Bahnschrift'; font-size: 7.4pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #ee6a1f; font-weight: 700; margin-bottom: 1mm }
+.intro { font-size: 8.8pt; margin: 0 0 3mm }
+.b { display: inline-block; font-size: 6.2pt; font-weight: 700; padding: .2mm 1.4mm; border-radius: 2.5mm; border: 1px solid; white-space: nowrap; letter-spacing: .2pt }
+.b-meas { color: #fff; background: #1e7a46; border-color: #1e7a46 } .b-test { color: #1e7a46; border-color: #1e7a46; background: #e8f5ed }
+.b-mfr { color: #1f5fa8; border-color: #1f5fa8; background: #eaf1fa } .b-cad { color: #3f4650; border-color: #8a929c; background: #f2f3f5 }
+.b-calc { color: #6a3fb0; border-color: #6a3fb0; background: #f2edfa } .b-est { color: #b35400; border-color: #e08a3c; background: #fdf1e6 }
+table { border-collapse: collapse; width: 100% }
+table.spec th { text-align: left; font-size: 6.6pt; letter-spacing: 1pt; text-transform: uppercase; color: #5d6673; border-bottom: 1.5px solid #16191d; padding: 1mm 1.5mm }
+table.spec td { border-bottom: 1px solid #e3e6ea; padding: .85mm 1.5mm; vertical-align: top; font-size: 7.7pt; line-height: 1.3 }
+table.spec td:first-child { font-weight: 700; width: 30% } table.spec td:last-child { text-align: right; width: 19mm }
+table.spec tbody tr:nth-child(even) td { background: #f8f9fa }
+table.rules td:first-child { width: 22mm } table.rules td:last-child { text-align: left; width: auto }
+table.tests td:last-child { width: 26mm }
+.pend { color: #b35400; font-style: italic; font-size: 7.4pt }
+.legend { font-size: 6.8pt; color: #5d6673; margin-top: 2mm; line-height: 2 }
+.legend .b { margin-left: 1.5mm }
+.dimcol { padding-top: 1mm }
+/* cover */
+.cover { padding: 0 }
+.cv-top { position: relative; height: 168mm; background: radial-gradient(ellipse at 72% 45%, #ffffff 0%, #eef0f2 45%, #d9dde2 100%); overflow: hidden }
+.cv-top::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 92mm; background: #16191d }
+.cv-top::after { content: ""; position: absolute; left: 92mm; top: 0; bottom: 0; width: 2.2mm; background: #ee6a1f }
+.cv-brand { position: absolute; left: 14mm; top: 12mm; display: flex; gap: 3mm; align-items: center; color: #c7ccd2; font-size: 7pt; line-height: 1.4; z-index: 3 }
+.cv-brand b { color: #fff; letter-spacing: 1.5pt; font-family: 'Bahnschrift' }
+.logo { width: 13mm; height: 13mm }
+.cv-left { position: absolute; left: 14mm; top: 52mm; width: 72mm; color: #fff; z-index: 3 }
+.cv-left h1 { font-size: 50pt; line-height: .95; margin: 2mm 0 4mm; font-weight: 700; letter-spacing: -1pt }
+.cv-left h1 span { color: #ee6a1f }
+.lead { font-size: 10pt; color: #dfe3e8; line-height: 1.45 }
+.team { margin-top: 10mm; font-size: 7.6pt; color: #9aa3ad; border-left: 2px solid #ee6a1f; padding-left: 3mm; line-height: 1.6 }
+.cv-hero { position: absolute; left: 96mm; right: 0; top: 4mm; bottom: 0 }
+.hero-img { position: absolute; height: 158mm; right: 4mm; bottom: 2mm }
+.hero-chip { left: auto !important; right: 4mm; top: auto !important; bottom: 3mm }
+.hero-photo { position: absolute; inset: 0 } .hero-photo img { width: 100%; height: 100%; object-fit: cover }
+.hot { position: absolute; display: flex; align-items: center; gap: 1.5mm; transform: translate(-1.6mm, -50%) }
+.hot.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 1.6mm), -50%) }
+.hot i { width: 3.2mm; height: 3.2mm; border-radius: 50%; background: #ee6a1f; border: .7mm solid #fff; box-shadow: 0 0 0 .5mm rgba(238,106,31,.35) }
+.hot span { background: #16191d; color: #fff; font-size: 6.8pt; font-weight: 700; padding: .7mm 2mm; border-radius: 1mm; white-space: nowrap }
+.stats { display: grid; grid-template-columns: repeat(5, 1fr); background: #ee6a1f; color: #fff }
+.st { padding: 3mm 4mm 2.6mm; border-right: 1px solid rgba(255,255,255,.35); position: relative }
+.st:last-child { border-right: 0 }
+.sv { font-size: 21pt; font-weight: 700; line-height: 1 } .sv small { font-size: 9pt; margin-left: .8mm }
+.sl { font-size: 7pt; margin-top: .8mm; line-height: 1.25 } .ss { position: absolute; right: 2.5mm; top: 2mm; font-size: 5.6pt; opacity: .8; letter-spacing: .5pt; text-transform: uppercase }
+.cv-body { display: grid; grid-template-columns: 62mm 1fr; gap: 7mm; padding: 4mm 14mm 0 }
+.cv-body h3 { margin-top: 2.5mm; font-size: 9.6pt; color: #16191d; text-transform: uppercase; letter-spacing: 1pt }
+.cv-body p, .cv-body li { font-size: 8pt }
+.advs { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4mm 5mm }
+.adv { display: flex; gap: 2.4mm } .adv b { font-size: 8.6pt } .adv p { font-size: 7.7pt; color: #3f4650; margin: .3mm 0 0 }
+.an { font-size: 14pt; font-weight: 700; color: #ee6a1f; line-height: 1; min-width: 8mm }
+/* comparison */
+.cmp { margin-top: 4mm; background: #16191d; color: #fff; border-radius: 2mm; padding: 3.5mm 5mm }
+.cmp-h { display: flex; justify-content: space-between; align-items: baseline; gap: 4mm } .cmp-h h3 { margin: 0 0 1.5mm; color: #fff } .cmp-h p { font-size: 6.8pt; color: #9aa3ad; margin: 0 }
+.cmp th { text-align: left; font-size: 6.6pt; letter-spacing: 1pt; text-transform: uppercase; color: #9aa3ad; padding: .8mm 2mm; border-bottom: 1px solid #3a4049 }
+.cmp td { padding: .9mm 2mm; border-bottom: 1px solid #2a2f36; font-size: 7.8pt; color: #c7ccd2 }
+.cmp td:first-child { font-weight: 700; color: #fff; width: 22mm }
+.cmp .us { color: #fff; font-weight: 600 } .cmp th.us { color: #ee6a1f }
+.cmp td.us::before { content: "✓ "; color: #ee6a1f; font-weight: 700 }
+/* kpis */
+.kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 4mm; background: #f2f3f5; border-radius: 2mm; padding: 3mm 2mm }
+.kpis div { padding: 0 3mm; border-right: 1px solid #d9dde2 } .kpis div:last-child { border: 0 }
+.kpis b { font-size: 18pt; display: block; line-height: 1.05 } .kpis b small { font-size: 8pt; color: #ee6a1f; margin-left: .8mm }
+.kpis span { font-size: 6.8pt; color: #5d6673; line-height: 1.3; display: block; margin-top: .8mm }
+/* p4 */
+.sink { width: 100%; display: block; margin-top: 1mm }
+.am { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm }
+.am div { background: #f5f6f7; border-left: 3px solid #ee6a1f; padding: 1.6mm 2.4mm; border-radius: 0 1.5mm 1.5mm 0 }
+.am b { display: block; font-size: 8.2pt } .am span { font-size: 7.2pt; color: #3f4650 }
+.schbox { background: #fafbfc; border: 1px solid #e3e6ea; border-radius: 2mm; padding: 2.5mm 3mm 1.5mm }
+.sch { width: 100%; display: block }
+.steps { position: absolute; left: 14mm; right: 14mm; bottom: 41mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm }
+.steps div { border-top: 3px solid #16191d; padding-top: 1.8mm } .steps b { font-family: 'Bahnschrift'; font-size: 16pt; color: #ee6a1f; display: block; line-height: 1 }
+.steps i { font-style: normal; font-weight: 700; font-size: 8.4pt; display: block; margin: .6mm 0 .4mm } .steps span { font-size: 7.3pt; color: #3f4650 }
+/* p5 */
+.xsec { width: 100%; display: block; border-radius: 1.5mm }
+.photo-box { position: relative; border-radius: 1.5mm; overflow: hidden; height: 44mm } .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block }
+.photo-box.tall { height: 84mm }
+.chart { width: 100%; display: block; margin-top: 1.5mm }
+.props { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 3mm }
+.prop { border-top: 3px solid #ee6a1f; background: #f5f6f7; padding: 2mm 2.5mm 2.2mm; border-radius: 0 0 1.5mm 1.5mm }
+.pt { font-size: 6.6pt; letter-spacing: 1.2pt; text-transform: uppercase; color: #5d6673; font-weight: 700 }
+.pv { font-size: 13pt; font-weight: 700; margin: .4mm 0 1mm } .prop p { font-size: 7.2pt; color: #3f4650; line-height: 1.3 }
+.pe { font-size: 6.4pt; color: #5d6673 }
+.note { font-size: 7.4pt; color: #3f4650; margin-top: 2.5mm; border-left: 2px solid #ee6a1f; padding-left: 2.5mm }
+.dfa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5mm; margin: 1mm 0 2mm }
+.dfa div { background: #16191d; color: #fff; border-radius: 1.5mm; padding: 1.4mm 2.2mm } .dfa b { font-size: 14pt; color: #ee6a1f; display: block; line-height: 1 } .dfa span { font-size: 6.6pt; color: #c7ccd2 }
+/* p6 */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; align-items: end }
+.road { position: absolute; left: 14mm; right: 14mm; bottom: 15mm; display: grid; grid-template-columns: 1fr 1.3fr 1.6fr 2.2fr; gap: 2mm }
+.rs { background: #f2f3f5; border-radius: 1.5mm; padding: 2mm 3mm; font-size: 7pt; color: #5d6673; position: relative }
+.rs b { display: block; font-size: 10pt; color: #16191d }
+.rs.on { background: #ee6a1f; color: #fff } .rs.on b { color: #fff }
+.rs.v4 { display: flex; gap: 2mm; align-items: center; background: #16191d; color: #c7ccd2 } .rs.v4 b { color: #fff } .rs.v4 img { height: 17mm }
+@media screen { .page { margin: 8mm auto; box-shadow: 0 2mm 8mm rgba(0,0,0,.3) } }
+</style></head><body>
+<section class="page cover">
+  <div class="cv-top">
+    <div class="cv-brand"><svg class="logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<polygon points="50,3 91,26.5 91,73.5 50,97 9,73.5 9,26.5" fill="#16191d" stroke="#ee6a1f" stroke-width="5"/>
+<polygon points="50,17 79,33.5 79,66.5 50,83 21,66.5 21,33.5" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="2"/>
+<text x="50" y="62" text-anchor="middle" font-family="Bahnschrift" font-weight="700" font-size="34" fill="#fff">E<tspan fill="#ee6a1f">3</tspan></text></svg><div><b>TEAM 3</b><br>Machine Design · Universidad Panamericana · Fall 2026</div></div>
+    <div class="cv-left">
+      <div class="kick">Precision bench drill press for rotary tools</div>
+      <h1>AXIS<span>-</span>60</h1>
+      <p class="lead">Turns a hand-held Dremel&nbsp;8250 into a true vertical drill press: 60&nbsp;mm of ball-guided travel, twin rack-and-pinion feed and a depth you can repeat hole after hole.</p>
+      <div class="team">Ian Carlo Olivares Chávez<br>Carlos Emiliano Escamilla Garibay<br>Manuel Harari López</div>
+    </div>
+    <div class="cv-hero"><img class="hero-img" src="img/hero.png"><span class="chip dark hero-chip">CAD render · V3 prototype geometry</span><div class="hot" style="left:52%;top:27%"><i></i><span>MGN9H ball linear guide</span></div><div class="hot flip" style="left:79%;top:39%"><i></i><span>Twin rack &amp; pinion, handwheel R60</span></div><div class="hot flip" style="left:61%;top:64%"><i></i><span>Depth stop 0–48 mm</span></div><div class="hot" style="left:24%;top:86%"><i></i><span>Cement-core base</span></div></div>
+  </div>
+  <div class="stats"><div class="st"><div class="sv">60<small>mm</small></div><div class="sl">guided spindle travel</div><div class="ss">CAD</div></div><div class="st"><div class="sv">333<small>N</small></div><div class="sl">max. force at the bit</div><div class="ss">Calc.</div></div><div class="st"><div class="sv">2.22<small>×</small></div><div class="sl">handwheel mechanical advantage</div><div class="ss">Calc.</div></div><div class="st"><div class="sv">127<small>°</small></div><div class="sl">handwheel turn for full stroke</div><div class="ss">Calc.</div></div><div class="st"><div class="sv">30k<small>rpm</small></div><div class="sl">max. speed, Dremel 8250</div><div class="ss">Mfr.</div></div></div>
+  <div class="cv-body">
+    <div class="col">
+      <h3>The product</h3>
+      <p>AXIS-60 clamps a Dremel 8250 by its 3/4"-12 nose thread to a slider that runs on a linear ball guide. A three-spoke handwheel turns a ½" hex shaft carrying two pinions, one on each side of the guide, so the slider is pushed square instead of levered from one side. Springs return the tool; three hard stops set every hole to the same depth.</p>
+      <h3>Applications</h3>
+      <ul><li>Drilling PCBs, acrylic, wood and thin aluminium (bits up to 3.2 mm shank)</li>
+      <li>Setting heat-set inserts in 3D prints with the soldering-iron bushing</li>
+      <li>Model making, jewellery and small-part prototyping</li></ul>
+      <h3>Who it is for</h3>
+      <p>Maker spaces and 3D-printing shops, electronics and university labs, robotics teams and schools that already own a Dremel.</p>
+    </div>
+    <div class="col wide"><h3>Why choose AXIS-60</h3><div class="advs"><div class="adv"><div class="an">01</div><div><b>Square, guided feed</b><p>The tool rides a recirculating-ball MGN9H carriage, not a plastic slot or a single pivot.</p></div></div><div class="adv"><div class="an">02</div><div><b>Load shared by two gears</b><p>Two identical pinions on one ½" hex shaft push both sides of the slider: 14.4 MPa per tooth even if one pinion carries all the load.</p></div></div><div class="adv"><div class="an">03</div><div><b>Repeatable depth</b><p>Top stop, adjustable depth block (0–48 mm) and a hard bottom stop at 60 mm.</p></div></div><div class="adv"><div class="an">04</div><div><b>Heavy, planted base</b><p>A cement core raises the force needed to tip the press about 3.4× (calculated).</p></div></div><div class="adv"><div class="an">05</div><div><b>Self-return</b><p>Two extension springs lift the 0.97 kg moving assembly back to the top.</p></div></div><div class="adv"><div class="an">06</div><div><b>One press, two tools</b><p>A swap-in bushing holds a soldering iron to set heat-set inserts square and flush.</p></div></div></div></div>
+  </div>
+</section>
+<section class="page">
+  <div class="ph"><div><div class="kick">Technical specifications</div><h2>Specifications &amp; dimensions</h2></div><div class="pnum">02</div></div>
+  <div class="g2" style="grid-template-columns: 1fr 58mm; gap:5mm">
+    <div>
+      <table class="spec"><thead><tr><th>Characteristic</th><th>Value</th><th>Source</th></tr></thead><tbody><tr><td>Overall size (W × D × H)</td><td>240 × 280 × 354 mm with the Dremel 8250</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Total weight</td><td>≈ 7 kg (base with cement ≈ 5 kg, printed parts 0.94 kg, tool 0.59 kg, hardware ≈ 0.6 kg)</td><td><span class="b b-est">Estimated</span></td></tr><tr><td>Moving mass (slider + tool)</td><td>0.97 kg (9.5 N)</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Rotary tool</td><td>Dremel 8250, 12 V brushless motor (power in W not published)</td><td><span class="b b-mfr">Manufacturer</span></td></tr><tr><td>Spindle speed</td><td>5,000 – 30,000 rpm, variable</td><td><span class="b b-mfr">Manufacturer</span></td></tr><tr><td>Bit holding capacity</td><td>Collet, shanks up to 3.2 mm (⅛")</td><td><span class="b b-mfr">Manufacturer</span></td></tr><tr><td>Spindle travel</td><td>60 mm</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Depth control</td><td>Adjustable stop 0 – 48 mm + top and bottom hard stops</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Throat (spindle axis → column)</td><td>105 mm</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Nose-to-table clearance (top)</td><td>62 mm</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Transmission</td><td>Twin rack &amp; pinion, m 3, z 18, Ø 54 mm pitch; 169.6 mm of travel per handwheel turn</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Handwheel</td><td>3 spokes, R 60 mm; mechanical advantage 2.22</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Max. feed force</td><td>333 N at the bit with 150 N on a knob</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Linear guide</td><td>MGN9H carriage on a 200 mm MGN9 rail</td><td><span class="b b-mfr">Manufacturer</span></td></tr><tr><td>Return</td><td>2 extension springs; target ≥ 12 N at the top vs 10.5 N weight + friction</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Materials</td><td>PLA (17 printed designs), 2020 Al-6063 column, steel rail, ½" hex shaft, cement-mortar base core</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Manufacturing</td><td>FDM printing ≈ 38 h, M3 heat-set inserts at ≈ 190 °C, cement cast in the base</td><td><span class="b b-est">Estimated</span></td></tr><tr><td>Fasteners</td><td>63 screws M3 / M4 / M5, all ≤ 20 mm; 20 nuts; 30 inserts; 9 T-nuts</td><td><span class="b b-cad">CAD</span></td></tr></tbody></table>
+      <div class="legend"><span class="b b-meas">Measured</span> measured on the assembled prototype <span class="b b-test">Tested</span> checked on a printed part <span class="b b-mfr">Manufacturer</span> manufacturer data <span class="b b-cad">CAD</span> read from the CAD model <span class="b b-calc">Calculated</span> calculated (design report) <span class="b b-est">Estimated</span> team estimate</div>
+    </div>
+    <div class="dimcol">
+      <div class="cap-t">Front view</div><svg style="width:46mm;display:block" viewBox="0 0 884 1252" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#16191d"/></marker></defs><image href="img/front.png" x="80" y="10" width="794" height="1162"/><line x1="80" y1="1166" x2="80" y2="1208" stroke="#9aa1aa" stroke-width="2"/><line x1="862" y1="1166" x2="862" y2="1208" stroke="#9aa1aa" stroke-width="2"/><line x1="80" y1="1200" x2="862" y2="1200" stroke="#16191d" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/><rect x="367" y="1164" width="209" height="71" fill="#fff"/><text x="471" y="1217" font-size="47" text-anchor="middle" font-weight="700" font-family="Segoe UI" fill="#16191d">240 mm</text><line x1="74" y1="10" x2="42" y2="10" stroke="#9aa1aa" stroke-width="2"/><line x1="74" y1="1160" x2="42" y2="1160" stroke="#9aa1aa" stroke-width="2"/><line x1="50" y1="10" x2="50" y2="1160" stroke="#16191d" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/><rect x="14" y="481" width="71" height="209" fill="#fff"/><text x="67" y="585" font-size="47" text-anchor="middle" font-weight="700" font-family="Segoe UI" fill="#16191d" transform="rotate(-90 67 585)">354 mm</text></svg>
+      <div class="cap-t" style="margin-top:3mm">Side view</div><svg style="width:56mm;display:block" viewBox="0 0 984 1252" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#16191d"/></marker></defs><image href="img/side.png" x="20" y="10" width="954" height="1162"/><line x1="20" y1="1166" x2="20" y2="1208" stroke="#9aa1aa" stroke-width="2"/><line x1="931" y1="1166" x2="931" y2="1208" stroke="#9aa1aa" stroke-width="2"/><line x1="20" y1="1200" x2="931" y2="1200" stroke="#16191d" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/><rect x="380" y="1167" width="191" height="65" fill="#fff"/><text x="476" y="1215" font-size="43" text-anchor="middle" font-weight="700" font-family="Segoe UI" fill="#16191d">280 mm</text><line x1="481" y1="911" x2="481" y2="933" stroke="#9aa1aa" stroke-width="2"/><line x1="817" y1="911" x2="817" y2="933" stroke="#9aa1aa" stroke-width="2"/><line x1="481" y1="925" x2="817" y2="925" stroke="#16191d" stroke-width="2.5" marker-start="url(#ar)" marker-end="url(#ar)"/><rect x="554" y="892" width="191" height="65" fill="#fff"/><text x="649" y="940" font-size="43" text-anchor="middle" font-weight="700" font-family="Segoe UI" fill="#16191d">105 throat</text></svg>
+      <div class="cap">Orthographic CAD views, slider at home position. Base footprint from the reference base model.</div>
+    </div>
+  </div>
+  <div class="cmp">
+    <div class="cmp-h"><h3>AXIS-60 vs. a conventional lever-type rotary-tool stand</h3><p>Design-level comparison: what each architecture uses, not a measured benchmark.</p></div>
+    <table><thead><tr><th></th><th class="us">AXIS-60</th><th>Typical lever stand (incl. our own V2)</th></tr></thead><tbody><tr><td>Guidance</td><td class="us">Ball carriage on a steel rail</td><td>Plastic slide or single pivot</td></tr><tr><td>Feed</td><td class="us">Handwheel, twin rack &amp; pinion, 2.22×</td><td>Lever arm on one side</td></tr><tr><td>Depth</td><td class="us">3 hard stops, 0–48 mm adjustable</td><td>Often none or friction collar</td></tr><tr><td>Return</td><td class="us">Two springs, both sides</td><td>One spring or gravity</td></tr><tr><td>Base</td><td class="us">Cement core, 240 × 280 mm</td><td>Thin plate or plastic foot</td></tr><tr><td>Service</td><td class="us">Standard screws, printable spares</td><td>Proprietary parts</td></tr></tbody></table>
+  </div>
+  <div class="pf"><span><b>AXIS-60</b> &nbsp;Precision drill press for rotary tools · Team 3 · Machine Design · Universidad Panamericana</span><span>2 / 6</span></div>
+</section>
+<section class="page">
+  <div class="ph"><div><div class="kick">Engineering design features · Mechanism</div><h2>Feed, return &amp; transmission</h2></div><div class="pnum">03</div></div>
+  <div class="fig center" style="width:182mm"><span class="chip">CAD render</span><svg viewBox="0 0 2225.3209387981333 1307" xmlns="http://www.w3.org/2000/svg"><image href="img/mech.png" x="427" y="0" width="1313" height="1307"/><polyline points="987,205 447,150 419,150" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="987" cy="205" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="6" y="161" font-size="31" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Slider on MGN9H guide</tspan><tspan x="6" dy="35" fill="#5d6673">carries tool, racks, rail</tspan></text><polyline points="1242,300 509,290 481,290" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1242" cy="300" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="6" y="301" font-size="31" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Twin racks, m 3, 11 teeth</tspan><tspan x="6" dy="35" fill="#5d6673">on M3 heat-set inserts</tspan></text><polyline points="897,420 463,430 435,430" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="897" cy="420" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="6" y="441" font-size="31" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Dremel 8250 (ghosted)</tspan><tspan x="6" dy="35" fill="#5d6673">held by its 3/4&quot;-12 thread</tspan></text><polyline points="1210,600 360,570 332,570" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1210" cy="600" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="6" y="581" font-size="31" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Return-spring pin</tspan><tspan x="6" dy="35" fill="#5d6673">one spring per side</tspan></text><polyline points="1222,850 350,710 322,710" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1222" cy="850" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="6" y="721" font-size="31" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Stop finger</tspan><tspan x="6" dy="35" fill="#5d6673">hits top, depth and</tspan><tspan x="6" dy="35" fill="#5d6673">bottom hard stops</tspan></text><polyline points="947,1010 472,880 444,880" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="947" cy="1010" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="6" y="891" font-size="31" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Clamp P16 + bushing P17</tspan><tspan x="6" dy="35" fill="#5d6673">swap bushing → solder iron</tspan></text><polyline points="1517,470 1846,330 1874,330" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1517" cy="470" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="341" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">Handwheel, R 60 mm</tspan><tspan x="2219" dy="35" fill="#5d6673">mounts left or right</tspan></text><polyline points="1297,470 1697,450 1725,450" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1297" cy="470" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="461" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">Twin pinions m 3, z 18</tspan><tspan x="2219" dy="35" fill="#5d6673">hex phases them: 60° = 3 teeth</tspan></text><polyline points="1327,560 1772,570 1800,570" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1327" cy="560" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="581" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">4 flanged hex bearings</tspan><tspan x="2219" dy="35" fill="#5d6673">standard FRC parts</tspan></text><polyline points="1487,598 1827,690 1855,690" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1487" cy="598" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="701" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">½&quot; hex shaft</tspan><tspan x="2219" dy="35" fill="#5d6673">no keys, no set screws</tspan></text><polyline points="1342,1060 1794,900 1822,900" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1342" cy="1060" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="911" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">Depth stop, 0–48 mm</tspan><tspan x="2219" dy="35" fill="#5d6673">T-nut in the column slot</tspan></text><polyline points="1307,960 1791,1020 1818,1020" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1307" cy="960" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="1031" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">2020 aluminium column</tspan><tspan x="2219" dy="35" fill="#5d6673">standard extrusion</tspan></text><polyline points="1257,1185 1791,1140 1818,1140" fill="none" stroke="#16191d" stroke-width="2.5"/><circle cx="1257" cy="1185" r="9" fill="#ee6a1f" stroke="#fff" stroke-width="3.7"/><text x="2219" y="1151" font-size="31" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="2219" dy="0" font-weight="700">Printed column socket</tspan><tspan x="2219" dy="35" fill="#5d6673">anchored into the base</tspan></text></svg></div>
+  <div class="cap center">Cut-away CAD render: right half of the head, right side cover and collar removed; handwheel and tool shown transparent.</div>
+  <div class="g3">
+    <div><h3 class="rule">Mechanical transmission</h3><p>The handwheel turns a ½" hex shaft carried by four flanged hex bearings. Two identical pinions (m 3, z 18) sit on the shaft; 60° of hex equals exactly 3 teeth, so both pinions are phased automatically. The centre distance is opened by 0.34 mm to give 0.25 mm of backlash; the CAD shows 0.118 mm per flank over the whole stroke.</p></div>
+    <div><h3 class="rule">Feed &amp; return</h3><p>One handwheel turn moves the slider π·54 = 169.6 mm, so the 60 mm stroke takes 127°. A finger on the slider meets three hard stops: the head (top), the adjustable block on the column (depth, 0–48 mm) and the socket (bottom, 60 mm). One extension spring per side hangs from a fixed M3 pin and lifts the slider back when the handwheel is released.</p></div>
+    <div><h3 class="rule">Standard commercial parts</h3><p>MGN9 rail and MGN9H carriage, 2020 aluminium extrusion, ½" FRC hex shaft and flanged hex bearings, M3–M5 screws ≤ 20 mm, M3 heat-set inserts, M5 T-nuts and kit extension springs. The tool itself is an unmodified Dremel 8250.</p></div>
+  </div>
+  <div class="kpis">
+    <div><b>169.6<small>mm/rev</small></b><span>travel per handwheel turn<br>s = π · d<sub>p</sub> = π · 54 mm</span></div>
+    <div><b>2.22<small>×</small></b><span>mechanical advantage<br>R / r = 60 / 27 mm</span></div>
+    <div><b>14.4<small>MPa</small></b><span>tooth bending stress (Lewis), 333 N on one pinion · PLA limit 15 MPa</span></div>
+    <div><b>≈ 7<small>n</small></b><span>safety factor of the hex shaft (von Mises, Al 6061-T6 case)</span></div>
+    <div><b>0<small>clashes</small></b><span>solid–solid interference check at 7 positions, 0–60 mm</span></div>
+  </div>
+  <div class="g2" style="grid-template-columns: 1fr 1fr; margin-top:3mm">
+    <div class="schbox"><div class="cap-t">Feed: force path &amp; kinematics</div><svg viewBox="0 0 400 158" class="sch" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI">
+<defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ee6a1f"/></marker>
+<marker id="fk" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5d6673"/></marker></defs>
+<circle cx="110" cy="75" r="60" fill="none" stroke="#c7ccd2" stroke-width="1.5" stroke-dasharray="4 3"/>
+<line x1="110" y1="75" x2="110" y2="15" stroke="#16191d" stroke-width="6" stroke-linecap="round"/>
+<circle cx="110" cy="15" r="8" fill="#16191d"/>
+<line x1="80" y1="15" x2="101" y2="15" stroke="#ee6a1f" stroke-width="3" marker-end="url(#fa)"/>
+<text x="10" y="12" font-size="10" font-weight="700" fill="#ee6a1f">150 N</text><text x="10" y="24" font-size="8" fill="#5d6673">on the knob</text>
+<circle cx="110" cy="75" r="27" fill="#f6b48a" stroke="#ee6a1f" stroke-width="2"/>
+<polygon points="110,67 117,71 117,79 110,83 103,79 103,71" fill="#16191d"/>
+<line x1="110" y1="75" x2="137" y2="75" stroke="#16191d" stroke-width="1"/>
+<text x="118" y="70" font-size="8" fill="#16191d">r 27</text>
+<text x="118" y="42" font-size="8" fill="#16191d">R 60</text>
+<rect x="137" y="10" width="14" height="130" fill="#ee6a1f"/>
+<g fill="#ee6a1f"><rect x="133" y="14.0" width="5" height="5"/><rect x="133" y="24.5" width="5" height="5"/><rect x="133" y="35.0" width="5" height="5"/><rect x="133" y="45.5" width="5" height="5"/><rect x="133" y="56.0" width="5" height="5"/><rect x="133" y="66.5" width="5" height="5"/><rect x="133" y="77.0" width="5" height="5"/><rect x="133" y="87.5" width="5" height="5"/><rect x="133" y="98.0" width="5" height="5"/><rect x="133" y="108.5" width="5" height="5"/><rect x="133" y="119.0" width="5" height="5"/><rect x="133" y="129.5" width="5" height="5"/></g>
+<line x1="165" y1="100" x2="165" y2="135" stroke="#ee6a1f" stroke-width="3" marker-end="url(#fa)"/>
+<text x="172" y="118" font-size="10" font-weight="700" fill="#ee6a1f">333 N</text><text x="172" y="130" font-size="8" fill="#5d6673">at the bit</text>
+<text x="230" y="30" font-size="9" font-weight="700" fill="#16191d">F<tspan font-size="7" dy="2">bit</tspan><tspan dy="-2"> = F</tspan><tspan font-size="7" dy="2">knob</tspan><tspan dy="-2"> · R / r</tspan></text>
+<text x="230" y="44" font-size="9" fill="#16191d">= 150 · 60 / 27 = 333 N</text>
+<text x="230" y="66" font-size="9" font-weight="700" fill="#16191d">s = π · d<tspan font-size="7" dy="2">p</tspan><tspan dy="-2"> · θ / 360°</tspan></text>
+<text x="230" y="80" font-size="9" fill="#16191d">60 mm → θ = 127°</text>
+<text x="230" y="102" font-size="9" font-weight="700" fill="#16191d">σ = W<tspan font-size="7" dy="2">t</tspan><tspan dy="-2"> / (b · m · Y)</tspan></text>
+<text x="230" y="116" font-size="9" fill="#16191d">= 333 / (25 · 3 · 0.309)</text>
+<text x="230" y="130" font-size="9" fill="#16191d">= 14.4 MPa &lt; 15 MPa (PLA)</text>
+</svg></div>
+    <div class="schbox"><div class="cap-t">Stops: three hard limits</div><svg viewBox="0 0 400 158" class="sch" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI">
+<defs><marker id="sa" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#16191d"/></marker></defs>
+<rect x="120" y="6" width="16" height="140" fill="#b7bcc3"/>
+<rect x="104" y="10" width="48" height="12" fill="#16191d"/><text x="160" y="20" font-size="9" font-weight="700" fill="#16191d">Head = top stop</text><text x="160" y="31" font-size="8" fill="#5d6673">home position, spring-loaded</text>
+<rect x="104" y="80" width="48" height="12" fill="#ee6a1f"/><text x="160" y="88" font-size="9" font-weight="700" fill="#ee6a1f">Depth block, 0–48 mm</text><text x="160" y="99" font-size="8" fill="#5d6673">slides on the column, locks with a T-nut</text>
+<rect x="100" y="132" width="56" height="14" fill="#16191d"/><text x="160" y="141" font-size="9" font-weight="700" fill="#16191d">Socket = bottom stop</text><text x="160" y="152" font-size="8" fill="#5d6673">hard limit at 60 mm</text>
+<rect x="60" y="24" width="38" height="16" rx="2" fill="#4a515b"/><text x="58" y="36" font-size="8" text-anchor="end" fill="#5d6673">finger</text>
+<line x1="79" y1="44" x2="79" y2="76" stroke="#16191d" stroke-width="1.5" marker-end="url(#sa)" stroke-dasharray="3 2"/>
+<line x1="30" y1="24" x2="30" y2="132" stroke="#16191d" stroke-width="1.5" marker-start="url(#sa)" marker-end="url(#sa)"/>
+<text x="24" y="82" font-size="9" font-weight="700" fill="#16191d" text-anchor="middle" transform="rotate(-90 24 82)">60 mm stroke</text>
+</svg></div>
+  </div>
+  <div class="pf"><span><b>AXIS-60</b> &nbsp;Precision drill press for rotary tools · Team 3 · Machine Design · Universidad Panamericana</span><span>3 / 6</span></div>
+</section>
+<section class="page">
+  <div class="ph"><div><div class="kick">Engineering design features · Plastic part design</div><h2>Designed for injection moulding</h2></div><div class="pnum">04</div></div>
+  <p class="intro">The prototype is printed, so its parts are solid. The parts that would be moulded first in production already have their moulded geometry defined: pinion and rack in <b>POM</b> (low friction, self-lubricating), handwheel in <b>PA6-GF30</b> (stiff, tough). The renders below are those production-intent versions; their tooth profiles and interfaces match the printed parts.</p>
+  <div class="g2" style="grid-template-columns: 122mm 1fr; align-items:start; gap:4mm">
+    <div><div class="cap-t">P13 handwheel · rear view</div><div class="fig " style="width:122mm"><span class="chip">CAD · production intent · PA6-GF30</span><svg viewBox="0 0 1379.4320852839028 815" xmlns="http://www.w3.org/2000/svg"><image href="img/wheel_back.png" x="242" y="0" width="864" height="815"/><polyline points="577,345 257,60 232,60" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="577" cy="345" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="6" y="70" font-size="28" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Gusset</tspan><tspan x="6" dy="32" fill="#5d6673">spoke–hub joint</tspan></text><polyline points="467,384 344,250 319,250" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="467" cy="384" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="6" y="260" font-size="28" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Centre rib 1.8 mm</tspan><tspan x="6" dy="32" fill="#5d6673">60 % of the 3 mm wall</tspan></text><polyline points="427,432 300,470 275,470" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="427" cy="432" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="6" y="480" font-size="28" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">U-section spoke</tspan><tspan x="6" dy="32" fill="#5d6673">uniform 3 mm walls</tspan></text><polyline points="302,378 357,680 332,680" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="302" cy="378" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="6" y="690" font-size="28" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="6" dy="0" font-weight="700">Knob boss, wall 2.5</tspan><tspan x="6" dy="32" fill="#5d6673">moulded-in M5 nut</tspan></text><polyline points="882,400 989,420 1014,420" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="882" cy="400" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="1374" y="430" font-size="28" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="1374" dy="0" font-weight="700">Hub: 2 rings + 6 ribs</tspan><tspan x="1374" dy="32" fill="#5d6673">rib = 50–60 % of wall</tspan></text><polyline points="762,440 1123,540 1148,540" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="762" cy="440" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="1374" y="550" font-size="28" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="1374" dy="0" font-weight="700">Hex bore</tspan><tspan x="1374" dy="32" fill="#5d6673">½&quot; hex, moulded</tspan></text><polyline points="817,545 938,680 963,680" fill="none" stroke="#16191d" stroke-width="2.2"/><circle cx="817" cy="545" r="8" fill="#ee6a1f" stroke="#fff" stroke-width="3.4"/><text x="1374" y="690" font-size="28" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="1374" dy="0" font-weight="700">R 3 fillet at spoke root</tspan><tspan x="1374" dy="32" fill="#5d6673">R 1 on hand edges</tspan></text></svg></div></div>
+    <div><div class="cap-t">P06 pinion</div><div class="fig " style="width:64mm"><span class="chip">CAD · POM</span><svg viewBox="0 0 1235.5441979323964 776" xmlns="http://www.w3.org/2000/svg"><image href="img/gear.png" x="0" y="0" width="831" height="776"/><polyline points="420,52 845,60 886,60" fill="none" stroke="#16191d" stroke-width="3.6"/><circle cx="420" cy="52" r="13" fill="#ee6a1f" stroke="#fff" stroke-width="5.4"/><text x="1227" y="76" font-size="45" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="1227" dy="0" font-weight="700">Root fillet</tspan><tspan x="1227" dy="51" fill="#5d6673">R 1.1 (0.38·m)</tspan></text><polyline points="520,145 768,280 809,280" fill="none" stroke="#16191d" stroke-width="3.6"/><circle cx="520" cy="145" r="13" fill="#ee6a1f" stroke="#fff" stroke-width="5.4"/><text x="1227" y="296" font-size="45" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="1227" dy="0" font-weight="700">Ribbed web 5 mm</tspan><tspan x="1227" dy="51" fill="#5d6673">6 ribs × 3 mm</tspan></text><polyline points="430,235 876,500 916,500" fill="none" stroke="#16191d" stroke-width="3.6"/><circle cx="430" cy="235" r="13" fill="#ee6a1f" stroke="#fff" stroke-width="5.4"/><text x="1227" y="516" font-size="45" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="1227" dy="0" font-weight="700">Moulded hex</tspan><tspan x="1227" dy="51" fill="#5d6673">no set screw</tspan></text></svg></div><div class="cap-t" style="margin-top:3mm">Wall-thickness rule</div><svg viewBox="0 0 300 120" class="sink" xmlns="http://www.w3.org/2000/svg">
+      <defs><pattern id="hp" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#ee6a1f" stroke-width="2.2"/></pattern></defs>
+      <text x="70" y="12" font-size="10" font-weight="700" text-anchor="middle" font-family="Segoe UI" fill="#b3261e">✕ Solid section</text>
+      <path d="M10,30 L130,30 L130,95 Q70,88 10,95 Z" fill="url(#hp)" stroke="#16191d" stroke-width="1.5"/>
+      <path d="M45,92 Q70,84 95,92" fill="none" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="3 2"/>
+      <text x="70" y="112" font-size="8.5" text-anchor="middle" font-family="Segoe UI" fill="#5d6673">sink mark, voids, long cooling</text>
+      <text x="230" y="12" font-size="10" font-weight="700" text-anchor="middle" font-family="Segoe UI" fill="#1e7a46">✓ Cored + ribbed</text>
+      <path d="M170,30 L290,30 L290,95 L282,95 L282,38 L234,38 L234,95 L226,95 L226,38 L178,38 L178,95 L170,95 Z" fill="url(#hp)" stroke="#16191d" stroke-width="1.5"/>
+      <text x="230" y="112" font-size="8.5" text-anchor="middle" font-family="Segoe UI" fill="#5d6673">uniform t, rib ≈ 0.6 t</text></svg></div>
+  </div>
+  <div class="g2" style="grid-template-columns: 64mm 1fr; align-items:start; margin-top:3mm; gap:5mm">
+    <div><div class="cap-t">P07 rack · rear view</div><div class="fig " style="width:64mm"><span class="chip">CAD · POM</span><svg viewBox="0 0 975.8889173355763 680" xmlns="http://www.w3.org/2000/svg"><image href="img/rack_crop.png" x="276" y="0" width="405" height="680"/><polyline points="316,90 284,190 252,190" fill="none" stroke="#16191d" stroke-width="2.8"/><circle cx="316" cy="90" r="11" fill="#ee6a1f" stroke="#fff" stroke-width="4.3"/><text x="7" y="202" font-size="36" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="7" dy="0" font-weight="700">Root fillet</tspan><tspan x="7" dy="40" fill="#5d6673">R 1.1</tspan></text><polyline points="416,300 241,330 209,330" fill="none" stroke="#16191d" stroke-width="2.8"/><circle cx="416" cy="300" r="11" fill="#ee6a1f" stroke="#fff" stroke-width="4.3"/><text x="7" y="342" font-size="36" text-anchor="start" fill="#16191d" font-family="Segoe UI"><tspan x="7" dy="0" font-weight="700">Wall 3 mm</tspan><tspan x="7" dy="40" fill="#5d6673">under root</tspan></text><polyline points="534,140 723,100 755,100" fill="none" stroke="#16191d" stroke-width="2.8"/><circle cx="534" cy="140" r="11" fill="#ee6a1f" stroke="#fff" stroke-width="4.3"/><text x="969" y="112" font-size="36" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="969" dy="0" font-weight="700">Boss Ø 7</tspan><tspan x="969" dy="40" fill="#5d6673">wall 1.5 mm</tspan></text><polyline points="531,310 671,300 703,300" fill="none" stroke="#16191d" stroke-width="2.8"/><circle cx="531" cy="310" r="11" fill="#ee6a1f" stroke="#fff" stroke-width="4.3"/><text x="969" y="312" font-size="36" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="969" dy="0" font-weight="700">Cored pocket</tspan><tspan x="969" dy="40" fill="#5d6673">uniform wall</tspan></text><polyline points="461,455 713,500 745,500" fill="none" stroke="#16191d" stroke-width="2.8"/><circle cx="461" cy="455" r="11" fill="#ee6a1f" stroke="#fff" stroke-width="4.3"/><text x="969" y="512" font-size="36" text-anchor="end" fill="#16191d" font-family="Segoe UI"><tspan x="969" dy="0" font-weight="700">Cross wall</tspan><tspan x="969" dy="40" fill="#5d6673">= 2 mm rib</tspan></text></svg></div></div>
+    <div><table class="spec rules"><thead><tr><th>Guideline</th><th>How it is applied</th></tr></thead><tbody><tr><td>Uniform wall</td><td>3 mm spoke walls, 6 mm gear rim, 5 mm web: no section above 1.5× nominal, so no sink marks or voids.</td></tr><tr><td>Ribs</td><td>50–60 % of the wall they stiffen, height ≤ 3× thickness (spoke, hub, gear web, rack walls).</td></tr><tr><td>Bosses</td><td>Wall 1.5–2.5 mm, tied to walls with ribs; moulded-in M5 nuts and M3 inserts.</td></tr><tr><td>Gussets</td><td>Triangular gussets where each spoke meets the hub ring.</td></tr><tr><td>Fillets</td><td>R 0.38·m at tooth roots, R 3 at the spoke root, R 1 on hand-contact edges.</td></tr><tr><td>Draft</td><td>1–1.5° on webs, hubs and pockets; gear teeth at 0° in a polished cavity.</td></tr><tr><td>Gates &amp; vents</td><td>3 pin gates at 120° on the gear web; 0.015–0.02 mm vents at tooth tips.</td></tr><tr><td>Drop-in fit</td><td>Same tooth profile and interfaces as the printed part, so moulded parts fit the assembly.</td></tr></tbody></table>
+      <h3 class="rule" style="margin-top:4mm">The same rules make a better print</h3>
+      <div class="am">
+        <div><b>Uniform walls</b><span>cool evenly: less warping on the printer, no sink marks in the mould.</span></div>
+        <div><b>Ribs, not bulk</b><span>replace solid infill: less PLA and print time, same stiffness.</span></div>
+        <div><b>Fillets</b><span>remove notches where layers would split under bending.</span></div>
+        <div><b>Bosses</b><span>sized for M3 heat-set inserts today, moulded-in inserts tomorrow.</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="pf"><span><b>AXIS-60</b> &nbsp;Precision drill press for rotary tools · Team 3 · Machine Design · Universidad Panamericana</span><span>4 / 6</span></div>
+</section>
+<section class="page">
+  <div class="ph"><div><div class="kick">Structural stability &amp; vibration · DFM / DFA</div><h2>A heavy base, a simple build</h2></div><div class="pnum">05</div></div>
+  <div class="g2" style="grid-template-columns: 1.1fr 1fr">
+    <div>
+      <p class="intro" style="margin-top:0">The base is a printed shell used as a <b>mould</b> and filled with cement mortar (≈ 5 kg, team estimate). The mass sits right under the work, low and wide, and the press is clamped to the bench.</p>
+      <svg viewBox="0 0 420 215" class="xsec" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <pattern id="cem" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#d9d4cb"/><circle cx="2" cy="3" r=".9" fill="#a59d90"/><circle cx="6.5" cy="7" r=".7" fill="#8f877b"/><circle cx="7" cy="2" r=".5" fill="#a59d90"/></pattern>
+ <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ee6a1f"/></marker>
+ <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16191d"/></marker>
+ <marker id="d2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#5d6673"/></marker>
+</defs>
+<rect x="0" y="0" width="420" height="215" fill="#fafafa"/>
+<!-- bench -->
+<rect x="10" y="176" width="400" height="8" fill="#c9b79c"/>
+<!-- base shell + core -->
+<rect x="40" y="146" width="300" height="30" rx="3" fill="#2b3038"/>
+<rect x="44" y="150" width="292" height="22" fill="url(#cem)"/>
+<line x1="140" y1="150" x2="140" y2="172" stroke="#2b3038" stroke-width="2.5"/>
+<line x1="240" y1="150" x2="240" y2="172" stroke="#2b3038" stroke-width="2.5"/>
+<!-- column + socket -->
+<rect x="268" y="118" width="40" height="28" fill="#3d434c"/>
+<rect x="281" y="20" width="14" height="98" fill="#8b9097"/>
+<line x1="282" y1="146" x2="282" y2="168" stroke="#c0c4c9" stroke-width="2"/><line x1="294" y1="146" x2="294" y2="168" stroke="#c0c4c9" stroke-width="2"/>
+<!-- head + tool -->
+<rect x="196" y="48" width="86" height="52" rx="2" fill="#4a515b"/>
+<rect x="150" y="26" width="34" height="92" rx="5" fill="#23272d"/>
+<rect x="163" y="118" width="8" height="14" fill="#555"/>
+<!-- lateral force -->
+<line x1="110" y1="70" x2="147" y2="70" stroke="#ee6a1f" stroke-width="3" marker-end="url(#ah)"/>
+<text x="62" y="66" font-size="10" font-weight="700" fill="#ee6a1f" font-family="Segoe UI">F lateral</text>
+<!-- CG -->
+<circle cx="190" cy="161" r="6" fill="#fff" stroke="#16191d" stroke-width="1.5"/><path d="M190,155 A6,6 0 0 1 196,161 L190,161 Z M190,167 A6,6 0 0 1 184,161 L190,161 Z" fill="#16191d"/>
+<line x1="190" y1="167" x2="190" y2="205" stroke="#16191d" stroke-width="2" marker-end="url(#ak)"/>
+<text x="196" y="203" font-size="9.5" font-weight="700" fill="#16191d" font-family="Segoe UI">m·g</text>
+<!-- tipping edge + d -->
+<circle cx="340" cy="176" r="3.5" fill="#ee6a1f"/>
+<text x="346" y="199" font-size="8.5" fill="#5d6673" font-family="Segoe UI">tipping edge</text>
+<line x1="190" y1="192" x2="340" y2="192" stroke="#5d6673" stroke-width="1" marker-start="url(#d2)" marker-end="url(#d2)"/>
+<text x="250" y="189" font-size="9" fill="#5d6673" font-family="Segoe UI">d ≈ 120 mm</text>
+<line x1="380" y1="70" x2="380" y2="176" stroke="#5d6673" stroke-width="1" marker-start="url(#d2)" marker-end="url(#d2)"/>
+<line x1="150" y1="70" x2="384" y2="70" stroke="#5d6673" stroke-width=".6" stroke-dasharray="3 3"/>
+<text x="376" y="126" font-size="9" text-anchor="end" fill="#5d6673" font-family="Segoe UI">h ≈ 300</text>
+<!-- labels -->
+<text x="40" y="128" font-size="9.5" font-weight="700" fill="#16191d" font-family="Segoe UI">Cement-mortar core</text>
+<line x1="70" y1="132" x2="90" y2="160" stroke="#16191d" stroke-width=".8"/>
+<text x="198" y="114" font-size="9" fill="#16191d" font-family="Segoe UI">printed shell</text><line x1="225" y1="117" x2="238" y2="146" stroke="#16191d" stroke-width=".8"/>
+<text x="10" y="212" font-size="8" fill="#5d6673" font-family="Segoe UI">Schematic section, not to scale · bench clamped with two C-clamps</text>
+</svg>
+    </div>
+    <div>
+      <div class="photo-box"><img src="img/base_photo.jpg"><span class="chip dark">Photograph · printed base, radial clamping slots</span></div>
+      <svg viewBox="0 0 250 150" class="chart" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI">
+<line x1="34" x2="230" y1="120.0" y2="120.0" stroke="#e3e6ea"/><text x="29" y="123.0" font-size="8" text-anchor="end" fill="#5d6673">0</text><line x1="34" x2="230" y1="88.8" y2="88.8" stroke="#e3e6ea"/><text x="29" y="91.8" font-size="8" text-anchor="end" fill="#5d6673">10</text><line x1="34" x2="230" y1="57.5" y2="57.5" stroke="#e3e6ea"/><text x="29" y="60.5" font-size="8" text-anchor="end" fill="#5d6673">20</text><line x1="34" x2="230" y1="26.2" y2="26.2" stroke="#e3e6ea"/><text x="29" y="29.2" font-size="8" text-anchor="end" fill="#5d6673">30</text><text x="34.0" y="132" font-size="8" text-anchor="middle" fill="#5d6673">0</text><text x="83.0" y="132" font-size="8" text-anchor="middle" fill="#5d6673">2</text><text x="132.0" y="132" font-size="8" text-anchor="middle" fill="#5d6673">4</text><text x="181.0" y="132" font-size="8" text-anchor="middle" fill="#5d6673">6</text><text x="230.0" y="132" font-size="8" text-anchor="middle" fill="#5d6673">8</text>
+<polyline points="34.0,120.0 46.2,113.9 58.5,107.7 70.8,101.6 83.0,95.5 95.2,89.3 107.5,83.2 119.8,77.1 132.0,70.9 144.2,64.8 156.5,58.7 168.8,52.6 181.0,46.4 193.2,40.3 205.5,34.2 217.8,28.0 230.0,21.9" fill="none" stroke="#16191d" stroke-width="2"/>
+<circle cx="85.5" cy="94.2" r="4" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="91.5" y="106.2" font-size="8.5" fill="#16191d"><tspan font-weight="700">8.2 N</tspan> empty shell</text>
+<circle cx="207.9" cy="32.9" r="5" fill="#ee6a1f"/>
+<text x="203.9" y="47.9" font-size="8.5" text-anchor="end" fill="#16191d"><tspan font-weight="700">27.9 N</tspan> with cement</text>
+<text x="132" y="146" font-size="8.5" text-anchor="middle" fill="#5d6673">total mass of the press, kg</text>
+<text x="6" y="10" font-size="8.5" fill="#5d6673">Tipping force F at h = 300 mm, N</text></svg>
+    </div>
+  </div>
+  <div class="props"><div class="prop"><div class="pt">Mass</div><div class="pv">+ ≈ 5 kg</div><p>Total ≈ 2.1 → 7.1 kg. For the same disturbing force the base accelerates 3.4× less (a = F / m).</p><div class="pe"><span class="b b-calc">Calculated</span> <span>Estimated masses</span></div></div><div class="prop"><div class="pt">Stability</div><div class="pv">8.2 → 27.9 N</div><p>Force to tip the press at 300 mm: F = m·g·d / h. Every extra kg of fill adds 3.9 N.</p><div class="pe"><span class="b b-calc">Calculated</span> <span>Calc. on est. masses</span></div></div><div class="prop"><div class="pt">Stiffness</div><div class="pv">Solid slab</div><p>The core turns a thin printed shell into a thick, solid plate that does not flex. Column stiffness is set by the 2020 profile (0.12° under 50 N).</p><div class="pe"><span class="b b-calc">Calculated</span> <span>Column calculated</span></div></div><div class="prop"><div class="pt">Damping</div><div class="pv">Expected ↑</div><p>Mortar and its interface with the shell dissipate vibration energy (friction between grains and at the shell wall). Not yet quantified.</p><div class="pe"><span class="b b-est">Estimated</span> <span>Tap test planned</span></div></div></div>
+  <p class="note">Mass, stability, stiffness and damping are four different properties: only mass and tipping force are quantified here. Damping will be checked with a tap test (accelerometer on the base, decay with and without the core) once the base has cured. <b>In drilling:</b> less walking on the bench, less chatter at the bit entry, the handwheel can be pulled hard without lifting the press.</p>
+  <div class="g2" style="grid-template-columns: 70mm 1fr; margin-top:3mm">
+    <div class="fig" style="width:70mm"><span class="chip">CAD · exploded view</span><img src="img/exploded.png" style="width:100%"></div>
+    <div>
+      <h3 class="rule">Design for manufacturing &amp; assembly</h3>
+      <div class="dfa"><div><b>17</b><span>printed part designs</span></div><div><b>3</b><span>screw sizes, M3–M5</span></div><div><b>≤ 20</b><span>mm, every screw</span></div><div><b>0</b><span>threads tapped in plastic</span></div><div><b>14</b><span>step assembly manual</span></div><div><b>7</b><span>positions clash-checked</span></div></div>
+      <ul class="tight">
+        <li><b>Additive manufacturing:</b> every part fits the bed of a Bambu Lab A2L; print orientation chosen to avoid supports, so the head is split into two halves.</li>
+        <li><b>Fewer parts:</b> one hex shaft drives both pinions and the handwheel; the slider carries rail, racks, tool clamp and spring pins in one part.</li>
+        <li><b>Assembly &amp; service:</b> heat-set inserts instead of tapped plastic, printed nut traps, any part reprintable from the STL set; gears and racks unbolt without touching the guide.</li>
+        <li><b>Industrial scale:</b> moulded POM / PA6-GF30 parts (p. 4) and the metal V4: cast-iron base, cast-aluminium head, cut 1045 steel gears (tooth n ≈ 3.9).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="pf"><span><b>AXIS-60</b> &nbsp;Precision drill press for rotary tools · Team 3 · Machine Design · Universidad Panamericana</span><span>5 / 6</span></div>
+</section>
+<section class="page">
+  <div class="ph"><div><div class="kick">Functional performance</div><h2>What it does, and how we know</h2></div><div class="pnum">06</div></div>
+  <div class="g2" style="grid-template-columns: 1fr 78mm">
+    <div>
+      <table class="spec"><thead><tr><th>Capability</th><th>Result</th><th>Evidence</th></tr></thead><tbody><tr><td>Full stroke</td><td>60 mm in 127° of handwheel turn</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Clash-free motion</td><td>No interference at 0, 10 … 60 mm; only the stop finger touches its stops</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Backlash</td><td>0.25 mm designed; 0.118 mm per flank in CAD</td><td><span class="b b-cad">CAD</span></td></tr><tr><td>Gear strength</td><td>14.4 MPa per tooth, 333 N on one pinion (PLA limit 15 MPa)</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Shaft</td><td>Safety factor ≈ 7 (von Mises)</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Guide load</td><td>MGN9H moment 2–3 N·m in normal use; static factor 6–9</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Spring return</td><td>≥ 12 N target vs 10.5 N weight + friction</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Tipping resistance</td><td>≈ 28 N at 300 mm with the cement core</td><td><span class="b b-calc">Calculated</span></td></tr><tr><td>Soldering-iron bushing</td><td>Fits clamp P16 from below; holds a 908S iron (Ø 21 handle) with three M5 set screws</td><td><span class="b b-test">Tested</span></td></tr></tbody></table>
+      <h3 class="rule" style="margin-top:4mm">Bench tests on the assembled prototype</h3>
+      <table class="spec tests"><thead><tr><th>Test</th><th>Target</th><th>Result</th></tr></thead><tbody><tr><td>Full stroke by hand, springs off</td><td>no hard spots</td><td><span class=pend>pending</span></td></tr><tr><td>Backlash, feeler gauges</td><td>0.2–0.3 mm</td><td><span class=pend>pending</span></td></tr><tr><td>Spring return force at top</td><td>≥ 12 N</td><td><span class=pend>pending</span></td></tr><tr><td>Spindle squareness to table</td><td>square + dial</td><td><span class=pend>pending</span></td></tr><tr><td>20-cycle run</td><td>no binding</td><td><span class=pend>pending</span></td></tr><tr><td>Total mass</td><td>≈ 7 kg</td><td><span class=pend>pending</span></td></tr></tbody></table>
+    </div>
+    <div>
+      <div class="pair"><div class="photo-box tall"><img src="img/iron_photo.jpg"><span class="chip dark">Photograph · bushing on a 908S iron</span></div><div class="fig"><span class="chip">CAD · iron mounted</span><img src="img/iron.png" style="width:100%"></div></div>
+      <h3 class="rule" style="margin-top:3mm">One press, two jobs</h3>
+      <p>The Dremel bushing P17 is swapped for a one-piece bushing that slides into the same clamp from below. Three M5 set screws at 120° centre and lock the iron. The press lowers the iron straight and stops it at the set depth, so heat-set inserts go in square and flush.</p>
+      <h3 class="rule">Practical advantages</h3>
+      <ul class="tight"><li>Linear guide + three hard stops: square holes at a repeatable depth.</li>
+      <li>Both hands stay off the tool; the handwheel gives 2.22× the force of a direct push.</li>
+      <li>The tool lifts itself out of the hole when the handwheel is released.</li></ul>
+    </div>
+  </div>
+  <div class="steps">
+    <div><b>01</b><i>Set the depth</i><span>Lower the bit to the work, slide the depth block up to the finger and lock its T-nut.</span></div>
+    <div><b>02</b><i>Clamp the work</i><span>Radial slots in the base take clamps at any angle around the spindle.</span></div>
+    <div><b>03</b><i>Feed with the handwheel</i><span>169.6 mm per turn, 2.22× force; the block stops the bit at the set depth.</span></div>
+    <div><b>04</b><i>Release</i><span>The springs lift the tool clear of the hole and back to the top stop.</span></div>
+  </div>
+  <div class="road">
+    <div class="rs"><b>V1</b><span>Concept CAD</span></div>
+    <div class="rs"><b>V2</b><span>Lever + slot, printed. Slot wall failed</span></div>
+    <div class="rs on"><b>V3 · AXIS-60</b><span>Twin rack &amp; pinion, MGN9H, printed prototype</span></div>
+    <div class="rs v4"><img src="img/v4_hero.png"><div><b>V4 · industrial</b><span>Cast-iron base, cast-Al head, cut steel gears, MGN12H</span></div></div>
+  </div>
+  <div class="pf"><span><b>AXIS-60</b> &nbsp;Precision drill press for rotary tools · Team 3 · Machine Design · Universidad Panamericana</span><span>6 / 6</span></div>
+</section></body></html>

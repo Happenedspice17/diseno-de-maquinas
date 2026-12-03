@@ -1,0 +1,10 @@
+* text=auto
+*.pdf binary
+*.stl binary
+*.step binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pptx binary
+*.docx binary
+*.xlsx binary

@@ -1,0 +1,53 @@
+Eres un ingeniero mecánico experto en diseño para impresión 3D (DFM/DFA) y en diseño de máquinas (método Shigley). Vamos a rediseñar el mecanismo de subida y bajada de una prensa taladro para Dremel 3300 que ya imprimimos y armamos. El mecanismo actual (palanca con ranura y rodillos) no funcionó: le faltaron barrenos, no se definieron los anclajes de los resortes, la pared de la ranura quedó débil y varias piezas no ensamblaban. Esta vez quiero un diseño 100 % imprimible, funcional a la primera y con TODO definido.
+
+## 1. Mecanismo elegido: piñón y cremallera
+- Volante de 3 rayos en un eje horizontal que gira un piñón.
+- El piñón mueve una cremallera fija al deslizador; el deslizador sube y baja sobre un riel MGN12H.
+- Carrera mínima: 50 mm.
+- Retorno con resortes de extensión del kit que ya tengo (ver punto 3), con anclajes completamente definidos.
+- Volante intercambiable: el eje debe permitir montarlo del lado izquierdo o derecho sin reimprimir piezas.
+
+## 2. Piezas que se conservan sin cambios (el diseño nuevo se adapta a ellas)
+- Base + perfil de aluminio 2020 (columna) + su soporte inferior.
+- Soporte que abraza el perfil 2020 y lleva el carro del riel.
+- Riel MGN12H (12 × 8 mm, barrenos M3 cada 25 mm) con carro MGN12H (4 M3 en patrón 20 × 20 mm), atornillado al deslizador.
+- Deslizador (barra que sube y baja con el Dremel).
+- Montaje del Dremel 3300 con rosca interior 3/4"-12.
+
+ANTES DE DISEÑAR, pídeme lo que te falte de estas piezas. Si no te paso STL/STEP, pídeme estas medidas (con vernier) y fotos:
+a) Soporte del perfil: ancho, alto, profundidad, posición y diámetro de todos sus barrenos, y qué caras quedan libres para atornillar piezas nuevas.
+b) Deslizador: largo, sección, posición de los barrenos del riel, caras libres donde fijar la cremallera, y si tiene muñones o salientes de la versión anterior que estorben (dime si conviene recortarlos o reimprimirlo).
+c) Distancia entre el eje del Dremel, la cara del deslizador y el perfil 2020.
+d) Altura del soporte sobre la base y carrera disponible antes de que la broca toque la mesa.
+No supongas medidas sin decírmelo: si algo es supuesto, márcalo claramente.
+
+## 3. Hardware que YA tengo (úsalo primero; lo que falte, dímelo en una lista de compra)
+- Kit de tornillería Allen M2/M3/M4/M5 en 8, 12, 16 y 20 mm. **El tornillo más largo que tengo es de 20 mm**: no diseñes con tornillos más largos. Tuercas y rondanas M2–M5.
+- Rodamientos 608ZZ (8 × 22 × 7 mm), 20 piezas.
+- Kit de resortes de extensión (diámetro exterior × largo): 7×51, 8.5×47, 8×44.5, 8×28.5, 4×79.5 mm. No conozco su constante: incluye un procedimiento para medirla y diseña los anclajes para que se pueda usar 1 o 2 resortes por lado.
+- También tengo T-nuts M5 para perfil 2020 e insertos térmicos M3.
+
+## 4. Requisitos de impresión
+- Toda pieza nueva debe caber en una cama de 220 × 220 mm.
+- PLA o PETG; indica material, orientación, perímetros, relleno y si lleva soportes, por pieza.
+- Holguras FDM: barreno para tornillo +0.3 mm; alojamiento de 608ZZ a presión Ø21.9–22.0; eje dentro de rodamiento Ø7.95; juego entre dientes del engrane ≥ 0.2 mm.
+- Engranes impresos: módulo ≥ 1.5, ángulo de presión de 20°, ancho de cara ≥ 10 mm. Justifica el número de dientes con un cálculo de flexión de diente (ecuación de Lewis), usando una fuerza de 150 N en el volante como caso extremo y un esfuerzo admisible de PLA de 15 MPa en carga repetida.
+- El eje del piñón debe girar sobre 608ZZ. Si no hay eje metálico, haz un eje impreso de Ø8 mm con su cálculo, o dime qué comprar.
+
+## 5. Reglas obligatorias (lo que falló la vez pasada)
+1. Cada barreno debe tener definidos: diámetro, profundidad, tornillo exacto (por ejemplo M3×16), tuerca o inserto, y caja para cabeza o tuerca. Revisa que cada tornillo quepa en ≤ 20 mm sumando todos los espesores.
+2. Los resortes deben tener pernos de anclaje definidos arriba y abajo. Muestra el largo de cada resorte arriba y abajo, cuánto se estira y la fuerza resultante, que debe superar el peso del Dremel y del deslizador (≈ 8 N) más la fricción.
+3. Revisa interferencias en el CAD en tres posiciones (arriba, a media carrera y abajo), incluyendo el cuerpo del Dremel (Ø50 mm aprox.) y las manos en el volante.
+4. Topes mecánicos arriba y abajo, y un tope de profundidad ajustable.
+5. Ninguna pieza nueva debe obligar a desarmar las piezas que se conservan, salvo que me lo justifiques.
+
+## 6. Entregables
+1. Primero, tus preguntas y una propuesta de arquitectura (esquema con medidas) para que la apruebe ANTES de modelar.
+2. Un script paramétrico de CadQuery (Python) con todas las medidas como variables al inicio.
+3. Un STEP del ensamble y un STL por cada pieza nueva.
+4. Imágenes del ensamble arriba y abajo, y una vista explosionada.
+5. BOM en Excel: pieza, material, proceso, cantidad, tornillería exacta, qué tengo y qué hay que comprar.
+6. Manual de armado en PDF, paso a paso, con imagen por paso y una lista de "Verifica:".
+7. Memoria de cálculo breve: dientes del engrane, eje, resortes y la fuerza que se siente en el volante.
+
+Trabaja por etapas y espera mi aprobación entre la propuesta (entregable 1) y el modelado (entregable 2). Responde en español.

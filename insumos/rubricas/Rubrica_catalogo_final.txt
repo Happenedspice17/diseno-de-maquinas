@@ -1,0 +1,129 @@
+Final Project – Drill Press Technical Product Catalog
+
+Objective
+
+Develop a professional technical and commercial catalog presenting your drill press prototype as if it were a product intended for the market.
+
+The catalog must highlight its competitive advantages, technical specifications, innovative features, manufacturing processes, and the engineering design principles implemented throughout its development.
+
+Catalog Requirements
+
+1. Product Presentation
+
+Product name and team logo.
+High-quality photograph of the complete drill press.
+Brief product description.
+Intended applications and potential customers.
+Main competitive advantages.
+2. Technical Specifications
+
+Include a table containing the most relevant technical characteristics of your drill press, such as:
+
+Overall dimensions.
+Total weight.
+Motor power and rotational speed.
+Drill chuck capacity.
+Maximum spindle travel.
+Transmission system.
+Materials.
+Manufacturing processes.
+Clearly distinguish measured specifications from estimated values.
+
+3. Engineering Design Features
+
+Include detailed photographs of individual components or assemblies, highlighting and explaining the following features, where applicable:
+
+Ribs: Structural reinforcement and increased stiffness.
+Bosses: Fastening, component positioning, and assembly.
+Gussets: Reinforcement of structural connections.
+Uniform wall thickness: Application of plastic injection molding design guidelines.
+Fillets and rounded corners: Stress concentration reduction and improved manufacturability.
+Mechanical transmission: Gears, pulleys, shafts, or other mechanisms.
+Feed and return mechanisms: Design and operation.
+Integration of standard commercial components.
+Use arrows, labels, and short technical descriptions to identify these features directly in the photographs.
+
+Explain how the design incorporates plastic injection molding guidelines, even if the prototype was manufactured using 3D printing.
+
+4. Structural Stability and Vibration Reduction
+
+Describe the design strategy implemented to improve the stability and dynamic performance of the drill press.
+
+Include:
+
+The use of sand, cement, or other filling materials inside the base.
+The contribution of the filling material to increasing mass and improving stability.
+Its potential contribution to vibration damping and structural stiffness.
+The benefits of this design during drilling operations.
+Include photographs, CAD cross-sectional views, or diagrams illustrating this feature.
+
+5. Design for Manufacturing and Assembly
+
+Highlight the main advantages of your product concerning:
+
+Design for Manufacturing (DFM).
+Design for Assembly (DFA).
+Additive manufacturing.
+Material selection.
+Reduction in the number of components.
+Ease of assembly and maintenance.
+Use of standardized commercial components.
+Potential for industrial-scale manufacturing.
+6. Functional Performance
+
+Present evidence of the prototype's operation and describe its main functional capabilities.
+
+Include photographs demonstrating the drill press in operation and highlight its practical advantages.
+
+Only claim performance characteristics that can be supported by calculations, measurements, or experimental evidence.
+
+Deliverable Requirements
+
+One technical product catalog per team.
+PDF format.
+Recommended length: 4–6 pages.
+Written entirely in English.
+Professional and visually attractive layout.
+High-quality photographs of the actual prototype.
+Annotated photographs and CAD illustrations.
+Concise technical descriptions.
+Consistent typography, colors, and graphic elements.
+Submission
+
+Upload your final product catalog to Blackboard in PDF format. Only one submission per team is required.
+
+Important: This is not a traditional engineering report. Your catalog should communicate the technical qualities and competitive advantages of your drill press in an attractive, professional, and commercially persuasive manner.
+
+Imagine that a potential customer is comparing your drill press with competing products. Why should they choose yours?
+
+Referencias visuales para los alumnos
+
+Podrías acompañar las indicaciones con estos ejemplos del tipo de presentación que esperas:
+
+SOUTH BEND Catalog 1967 - Page 3
+
+Product presentation
+
+Fotografía principal y argumentos de venta.
+
+Trapano a Colonna Flott SB 18 Plus | Inverter 30-3000 rpm | Krollit
+
+Technical specifications
+
+Dimensiones y características técnicas.
+
+Guidelines for Plastic Design | JL Goor
+
+Engineering design features
+
+Identificación de nervaduras, bosses y refuerzos.
+
+How a benchtop drill press works and its key parts | Farag Ali posted on the topic | LinkedIn
+
+Mechanical features
+
+Detalles de los mecanismos internos.
+
+Considero especialmente valiosa la implementación del relleno de arena o cemento en las bases, porque demuestra que los alumnos no se limitaron a reproducir la geometría de un taladro comercial, sino que buscaron soluciones para mejorar su comportamiento mecánico.
+
+Les pediría que distingan entre el incremento de masa, rigidez, estabilidad y amortiguamiento de vibraciones, ya que son características diferentes y representan beneficios que podrían utilizar como argumentos de venta, siempre que estén debidamente sustentados.

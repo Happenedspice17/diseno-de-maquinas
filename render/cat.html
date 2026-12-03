@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:transparent}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js","three/addons/":"./node_modules/three/examples/jsm/"}}</script></head><body>
+<script type="module">
+import * as THREE from 'three';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+const sc=JSON.parse(decodeURIComponent(location.hash.slice(1)));
+const W=sc.w||1600,H=sc.h||1200;
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true,alpha:true});r.setPixelRatio(1);r.setSize(W,H);
+r.setClearColor(0xffffff, sc.bg===undefined?0:1); if(sc.bg) r.setClearColor(sc.bg,1);
+r.localClippingEnabled=true;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();
+s.add(new THREE.HemisphereLight(0xffffff,0x9aa0aa,1.6));
+const d=new THREE.DirectionalLight(0xffffff,2.4);d.position.set(...(sc.light||[-350,-600,700]));s.add(d);
+const d2=new THREE.DirectionalLight(0xfff4e8,0.9);d2.position.set(500,250,300);s.add(d2);
+const d3=new THREE.DirectionalLight(0xe8f0ff,0.7);d3.position.set(0,500,-200);s.add(d3);
+let cam;
+if(sc.ortho){const k=sc.ortho;cam=new THREE.OrthographicCamera(-k*W/H,k*W/H,k,-k,1,8000);}else cam=new THREE.PerspectiveCamera(sc.fov||30,W/H,1,8000);
+cam.up.set(0,0,1);cam.position.set(...sc.cam);cam.lookAt(...sc.tgt);cam.updateMatrixWorld();cam.updateProjectionMatrix();
+const clip=sc.clip?[new THREE.Plane(new THREE.Vector3(...sc.clip.slice(0,3)),sc.clip[3])]:[];
+const L=new STLLoader();
+await Promise.all(sc.parts.map(p=>new Promise(res=>L.load(p.f,g=>{g.computeVertexNormals();
+ const op=p.o||1;
+ const m=new THREE.MeshStandardMaterial({color:p.c||'#9aa',metalness:p.mt||0.05,roughness:p.rg||0.55,transparent:op<1,opacity:op,side:THREE.DoubleSide,depthWrite:op>=1,clippingPlanes:p.noclip?[]:clip});
+ const me=new THREE.Mesh(g,m); if(p.t) me.position.set(...p.t); if(p.rz) me.rotation.z=p.rz; s.add(me);
+ if(p.e!==false){const eg=new THREE.EdgesGeometry(g,p.ea||28);const ln=new THREE.LineSegments(eg,new THREE.LineBasicMaterial({color:p.ec||0x15181c,transparent:true,opacity:p.eo||0.45,clippingPlanes:p.noclip?[]:clip}));if(p.t)ln.position.set(...p.t);if(p.rz)ln.rotation.z=p.rz;s.add(ln);}
+ res();}))));
+r.render(s,cam);
+window.PROJ=(sc.pts||[]).map(q=>{const v=new THREE.Vector3(...q).project(cam);return [(v.x+1)/2*W,(1-v.y)/2*H];});
+window.DONE=true;
+</script></body></html>
