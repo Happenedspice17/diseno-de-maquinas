@@ -11,13 +11,27 @@
 
 ---
 
-Prensa de banco que convierte un **Dremel 8250** en un taladro vertical. Tiene **60 mm de carrera** sobre un riel de bolas, avanza con un **doble piñón–cremallera**, lleva un **tope de profundidad** y la base va **rellena de cemento** para darle estabilidad.
+Prensa de banco con **dos trabajos en una sola máquina**: con un **Dremel 8250** taladra, y con un **cautín** instala **insertos de latón** (heat-set inserts) en piezas impresas, derechos y al ras. Tiene **60 mm de carrera** sobre un riel de bolas, avanza con un **doble piñón–cremallera**, lleva un **tope de profundidad** y la base va **rellena de cemento** para darle estabilidad.
+
+## 🔁 Una prensa, dos trabajos
+
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="docs/img/foto_taladro.jpg" width="230"><br><b>1 · Taladrar</b><br><sub>Dremel 8250 en la abrazadera P16</sub></td>
+    <td align="center" width="33%"><img src="docs/img/foto_cautin.jpg" width="230"><br><b>Cambio de herramienta</b><br><sub>El buje del cautín entra en la misma abrazadera</sub></td>
+    <td align="center" width="33%"><img src="docs/img/foto_inserto.jpg" width="230"><br><b>2 · Poner insertos de latón</b><br><sub>Entran derechos y el tope los deja al ras</sub></td>
+  </tr>
+</table>
+
+<sub>Fotos tomadas de los videos del prototipo funcionando (<a href="insumos/videos">insumos/videos</a>).</sub>
 
 ## 👉 Lo más importante (un clic)
 
 | Quiero ver… | Abrir |
 |---|---|
 | ⭐ **El catálogo técnico final** (entrega final, 6 páginas, inglés) | **[Abrir catálogo PDF](entregables/07_Catalogo/AXIS-60_Technical_Catalog_Team3.pdf)** |
+| 🎬 **El video promocional** (20 s, 1080p) | **[Ver video MP4](entregables/08_Video/AXIS-60_Promo_20s.mp4)** |
+| Los videos originales del prototipo | [Carpeta de videos](insumos/videos) |
 | La presentación de la evolución V1 → V4 | [Abrir presentación PDF](entregables/01_Presentacion/Prensa_Dremel_Evolucion_V1-V4.pdf) |
 | El reporte de avance 3 | [Abrir reporte PDF](entregables/02_Reporte_Avance3/Equipo_03_Avance_03_Taladro_de_banco.pdf) |
 | Los planos de fabricación (15 hojas) | [Abrir planos PDF](entregables/03_V3_Prototipo/Planos_V3_C2.pdf) |
@@ -57,6 +71,7 @@ Prensa de banco que convierte un **Dremel 8250** en un taladro vertical. Tiene *
 | Tope de profundidad | **0–48 mm**, ajustable |
 | Guía | Riel de bolas **MGN9H** |
 | Tamaño | **240 × 280 × 354 mm** |
+| Peso | **5.0 kg** completa (base con mortero 3.5 kg), medido |
 | Herramienta | **Dremel 8250** (hasta 30 000 rpm) |
 
 ## 🧭 Las 4 versiones
@@ -90,11 +105,9 @@ Por qué se cambió cada cosa: [docs/HISTORIA.md](docs/HISTORIA.md)
 - [Lo que falta por hacer](docs/PENDIENTES.md)
 - [Guion para el video](docs/GUIA_VIDEO.md)
 
-## 🚧 Falta
+## 🚧 Pendientes
 
-- Fotos de la V3 armada y funcionando.
-- Mediciones reales: peso, carrera, juego y fuerza del resorte.
-- Pesar la base: la placa del CAD solo cabe ≈ 2.4 kg de mortero, no 5 kg.
+Lo que queda por hacer está en [docs/PENDIENTES.md](docs/PENDIENTES.md).
 
 ---
 

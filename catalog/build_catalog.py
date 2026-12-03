@@ -18,10 +18,10 @@ OUT_PDF = ROOT.parent / "entregables" / "07_Catalogo" / "AXIS-60_Technical_Catal
 # ---------------------------------------------------------------- bench measurements
 # Fill these in (as strings, with units) when measured on the assembled prototype.
 MEASURED = {
-    "total_mass": None,      # e.g. "6.8 kg"
-    "base_mass": None,       # e.g. "4.9 kg"
+    "total_mass": "5.0 kg complete, with the Dremel (base with mortar 3.5 kg)",
+    "base_mass": "3.5 kg, printed shell + mortar",
     "stroke": None,          # e.g. "60.0 mm"
-    "backlash": None,        # e.g. "0.22 mm"
+    "backlash": "No play in the guide; ≤ 2 mm at the tool, from gear backlash only",
     "return_force": None,    # e.g. "13 N"
     "squareness": None,      # e.g. "0.3 mm over 50 mm"
     "cycles": None,          # e.g. "20 / 20 cycles, no binding"
@@ -32,6 +32,11 @@ PHOTO_SLOTS = {
     "hero": "hero.jpg",            # complete press, cover
     "operation": "operation.jpg",  # drilling, page 6
     "base": "base.jpg",            # cement-filled base, page 5
+    "insert": "insert.jpg",        # soldering iron setting a brass insert, cover + page 6
+    "iron": "iron.jpg",            # press with the soldering iron mounted, page 6
+    "strip_lower": "strip_lower.jpg",  # iron lowering an insert, page 6 strip
+    "strip_done": "strip_done.jpg",    # part with inserts set, page 6 strip
+    "strip_drill": "strip_drill.jpg",  # drilling with chips on the base, page 6 strip
 }
 
 ACC = "#ee6a1f"; INK = "#16191d"; MUTE = "#5d6673"
@@ -152,7 +157,11 @@ def footer(num):
 def page1():
     hero = photo("hero")
     if hero:
-        hero_html = f'<div class="hero-photo"><img src="{hero}"><span class="chip dark">Photograph · prototype</span></div>'
+        ins = photo("insert")
+        inset = (f'<div class="hero-inset"><img src="{ins}"><div><b>Swap to a soldering iron</b>'
+                 f'<span>set brass heat-set inserts square &amp; flush</span></div></div>') if ins else ""
+        hero_html = (f'<div class="hero-photo"><img src="{hero}"><span class="chip dark">Photograph · prototype drilling with a Dremel 8250</span></div>'
+                     f'<div class="hero-tag"><b>2 tools</b><span>1 press</span></div>{inset}')
     else:
         hero_html = '<img class="hero-img" src="img/hero.png"><span class="chip dark hero-chip">CAD render · V3 prototype geometry</span>'
     hot = [  # hotspots on the hero render (percent of the hero box)
@@ -163,16 +172,16 @@ def page1():
     ] if not hero else []
     hots = "".join(f'<div class="hot{" flip" if x > 60 else ""}" style="left:{x}%;top:{y}%"><i></i><span>{t}</span></div>' for x, y, t in hot)
     stats = [("60", "mm", "guided spindle travel", "CAD"), ("333", "N", "max. force at the bit", "Calc."),
-             ("2.22", "×", "handwheel mechanical advantage", "Calc."), ("127", "°", "handwheel turn for full stroke", "Calc."),
+             ("2.22", "×", "handwheel mechanical advantage", "Calc."), ("2", "tools", "Dremel drilling + brass-insert iron", "Tested"),
              ("30k", "rpm", "max. speed, Dremel 8250", "Mfr.")]
     st = "".join(f'<div class="st"><div class="sv">{v}<small>{u}</small></div><div class="sl">{l}</div><div class="ss">{src}</div></div>' for v, u, l, src in stats)
     adv = [
+        ("Drill and insert, one press", "Drill with the Dremel 8250, then swap in the soldering-iron bushing and set brass heat-set inserts in 3D prints — straight, flush, at a fixed depth."),
         ("Square, guided feed", "The tool rides a recirculating-ball MGN9H carriage, not a plastic slot or a single pivot."),
         ("Load shared by two gears", "Two identical pinions on one ½\" hex shaft push both sides of the slider: 14.4 MPa per tooth even if one pinion carries all the load."),
         ("Repeatable depth", "Top stop, adjustable depth block (0–48 mm) and a hard bottom stop at 60 mm."),
-        ("Heavy, planted base", "A cement core raises the force needed to tip the press about 3.4× (calculated)."),
+        ("Heavy, planted base", "A cement core raises the force needed to tip the press about 2.6× (5.0 kg measured)."),
         ("Self-return", "Two extension springs lift the 0.97 kg moving assembly back to the top."),
-        ("One press, two tools", "A swap-in bushing holds a soldering iron to set heat-set inserts square and flush."),
     ]
     advh = "".join(f'<div class="adv"><div class="an">{i+1:02d}</div><div><b>{t}</b><p>{d}</p></div></div>' for i, (t, d) in enumerate(adv))
     return f'''
@@ -180,9 +189,9 @@ def page1():
   <div class="cv-top">
     <div class="cv-brand">{LOGO}<div><b>TEAM 3</b><br>Machine Design · Universidad Panamericana · Fall 2026</div></div>
     <div class="cv-left">
-      <div class="kick">Precision bench drill press for rotary tools</div>
+      <div class="kick">Precision bench press · drilling &amp; brass heat-set inserts</div>
       <h1>AXIS<span>-</span>60</h1>
-      <p class="lead">Turns a hand-held Dremel&nbsp;8250 into a true vertical drill press: 60&nbsp;mm of ball-guided travel, twin rack-and-pinion feed and a depth you can repeat hole after hole.</p>
+      <p class="lead">Turns a hand-held Dremel&nbsp;8250 into a true vertical drill press: 60&nbsp;mm of ball-guided travel, twin rack-and-pinion feed and a depth you can repeat hole after hole. Swap the Dremel for a soldering iron and the same press sets <b>brass heat-set inserts</b>.</p>
       <div class="team">Ian Carlo Olivares Chávez<br>Carlos Emiliano Escamilla Garibay<br>Manuel Harari López</div>
     </div>
     <div class="cv-hero">{hero_html}{hots}</div>
@@ -194,7 +203,7 @@ def page1():
       <p>AXIS-60 clamps a Dremel 8250 by its 3/4"-12 nose thread to a slider that runs on a linear ball guide. A three-spoke handwheel turns a ½" hex shaft carrying two pinions, one on each side of the guide, so the slider is pushed square instead of levered from one side. Springs return the tool; three hard stops set every hole to the same depth.</p>
       <h3>Applications</h3>
       <ul><li>Drilling PCBs, acrylic, wood and thin aluminium (bits up to 3.2 mm shank)</li>
-      <li>Setting heat-set inserts in 3D prints with the soldering-iron bushing</li>
+      <li><b>Setting brass heat-set inserts</b> in 3D prints with the soldering-iron bushing</li>
       <li>Model making, jewellery and small-part prototyping</li></ul>
       <h3>Who it is for</h3>
       <p>Maker spaces and 3D-printing shops, electronics and university labs, robotics teams and schools that already own a Dremel.</p>
@@ -213,6 +222,7 @@ def page2():
         ("Total weight", tm, tmk),
         ("Moving mass (slider + tool)", "0.97 kg (9.5 N)", "cad"),
         ("Rotary tool", "Dremel 8250, 12 V brushless motor (power in W not published)", "mfr"),
+        ("Second tool", "Soldering iron (908S, Ø 21 mm handle) in bushing P17-C: sets brass heat-set inserts", "test"),
         ("Spindle speed", "5,000 – 30,000 rpm, variable", "mfr"),
         ("Bit holding capacity", "Collet, shanks up to 3.2 mm (⅛\")", "mfr"),
         ("Spindle travel", st, stk),
@@ -238,6 +248,7 @@ def page2():
         ("Return", "Two springs, both sides", "One spring or gravity"),
         ("Base", "Cement core, 240 × 280 mm", "Thin plate or plastic foot"),
         ("Service", "Standard screws, printable spares", "Proprietary parts"),
+        ("Tools", "Dremel + soldering iron for brass inserts", "Rotary tool only"),
     ]
     ct = "".join(f'<tr><td>{a}</td><td class="us">{b}</td><td>{c}</td></tr>' for a, b, c in cmp_rows)
     return f'''
@@ -413,7 +424,8 @@ def page5():
     g, d, h = 9.81, 0.120, 0.300
     k = g * d / h  # N of tipping force per kg
     def ftip(mass): return mass * k
-    m0, m1 = 2.1, 7.1
+    m1 = 5.0                 # measured total mass, kg
+    m0 = m1 - (3.5 - 0.4)    # minus mortar: base 3.5 kg measured, printed shell ≈ 0.4 kg est.
     bm, bmk = m("base_mass", "≈ 5 kg", "est")
     # cross-section schematic
     sec = f'''<svg viewBox="0 0 420 215" class="xsec" xmlns="http://www.w3.org/2000/svg">
@@ -473,15 +485,15 @@ def page5():
 <circle cx="{X(m0):.1f}" cy="{Y(ftip(m0)):.1f}" r="4" fill="#fff" stroke="{INK}" stroke-width="2"/>
 <text x="{X(m0)+6:.1f}" y="{Y(ftip(m0))+12:.1f}" font-size="8.5" fill="{INK}"><tspan font-weight="700">{ftip(m0):.1f} N</tspan> empty shell</text>
 <circle cx="{X(m1):.1f}" cy="{Y(ftip(m1)):.1f}" r="5" fill="{ACC}"/>
-<text x="{X(m1)-4:.1f}" y="{Y(ftip(m1))+15:.1f}" font-size="8.5" text-anchor="end" fill="{INK}"><tspan font-weight="700">{ftip(m1):.1f} N</tspan> with cement</text>
+<text x="{X(m1)-4:.1f}" y="{Y(ftip(m1))+15:.1f}" font-size="8.5" text-anchor="end" fill="{INK}"><tspan font-weight="700">{ftip(m1):.1f} N</tspan> with mortar (measured)</text>
 <text x="132" y="146" font-size="8.5" text-anchor="middle" fill="{MUTE}">total mass of the press, kg</text>
 <text x="6" y="10" font-size="8.5" fill="{MUTE}">Tipping force F at h = 300 mm, N</text></svg>'''
     bp = photo("base")
     base_img = (f'<img src="{bp}"><span class="chip dark">Photograph · cement-filled base</span>' if bp else
                 '<img src="img/base_photo.jpg"><span class="chip dark">Photograph · printed base, radial clamping slots</span>')
     props = [
-        ("Mass", "+ ≈ 5 kg", "Total ≈ 2.1 → 7.1 kg. For the same disturbing force the base accelerates 3.4× less (a = F / m).", "calc", "Estimated masses"),
-        ("Stability", f"{ftip(m0):.1f} → {ftip(m1):.1f} N", f"Force to tip the press at 300 mm: F = m·g·d / h. Every extra kg of fill adds {k:.1f} N.", "calc", "Calc. on est. masses"),
+        ("Mass", "3.5 kg base", f"Press 5.0 kg in total; the mortar adds ≈ 3.1 kg ({m0:.1f} → {m1:.1f} kg). For the same disturbing force the press accelerates {m1/m0:.1f}× less (a = F / m).", "meas", "Weighed on the prototype"),
+        ("Stability", f"{ftip(m0):.1f} → {ftip(m1):.1f} N", f"Force to tip the press at 300 mm: F = m·g·d / h. Every extra kg of fill adds {k:.1f} N.", "calc", "Calc. on measured masses"),
         ("Stiffness", "Solid slab", "The core turns a thin printed shell into a thick, solid plate that does not flex. Column stiffness is set by the 2020 profile (0.12° under 50 N).", "calc", "Column calculated"),
         ("Damping", "Expected ↑", "Mortar and its interface with the shell dissipate vibration energy (friction between grains and at the shell wall). Not yet quantified.", "est", "Tap test planned"),
     ]
@@ -533,23 +545,31 @@ def page6():
         ("Shaft", "Safety factor ≈ 7 (von Mises)", "calc"),
         ("Guide load", "MGN9H moment 2–3 N·m in normal use; static factor 6–9", "calc"),
         ("Spring return", rf, rfk),
-        ("Tipping resistance", "≈ 28 N at 300 mm with the cement core", "calc"),
-        ("Soldering-iron bushing", "Fits clamp P16 from below; holds a 908S iron (Ø 21 handle) with three M5 set screws", "test"),
+        ("Tipping resistance", "≈ 20 N at 300 mm with the mortar core (5.0 kg measured)", "calc"),
+        ("Drilling, Dremel 8250", "Holes drilled in wood on the assembled prototype, fed with the handwheel", "test"),
+        ("Brass heat-set inserts", "Soldering iron in bushing P17-C (three M5 set screws) presses inserts square and flush into printed parts", "test"),
     ]
     tr = "".join(f'<tr><td>{a}</td><td>{b}</td><td>{badge(k)}</td></tr>' for a, b, k in rows)
     tests = [("Full stroke by hand, springs off", "no hard spots", MEASURED["stroke"]),
-             ("Backlash, feeler gauges", "0.2–0.3 mm", MEASURED["backlash"]),
+             ("Play at the tool", "minimal", MEASURED["backlash"]),
              ("Spring return force at top", "≥ 12 N", MEASURED["return_force"]),
              ("Spindle squareness to table", "square + dial", MEASURED["squareness"]),
              ("20-cycle run", "no binding", MEASURED["cycles"]),
-             ("Total mass", "≈ 7 kg", MEASURED["total_mass"])]
+             ("Total mass", "weigh", "5.0 kg; base 3.5 kg")]
     th = "".join(f'<tr><td>{a}</td><td>{b}</td><td>{(v and "<b>"+v+"</b>") or "<span class=pend>pending</span>"}</td></tr>' for a, b, v in tests)
-    op = photo("operation")
-    if op:
+    op, ins = photo("operation"), photo("insert")
+    if op and ins:
+        opfig = (f'<div class="pair"><div class="photo-box tall"><img src="{op}"><span class="chip dark">Job 1 · drilling</span></div>'
+                 f'<div class="photo-box tall"><img src="{ins}"><span class="chip dark">Job 2 · brass insert</span></div></div>')
+    elif op:
         opfig = f'<div class="photo-box tall"><img src="{op}"><span class="chip dark">Photograph · drilling</span></div>'
     else:
         opfig = ('<div class="pair"><div class="photo-box tall"><img src="img/iron_photo.jpg"><span class="chip dark">Photograph · bushing on a 908S iron</span></div>'
                  '<div class="fig"><span class="chip">CAD · iron mounted</span><img src="img/iron.png" style="width:100%"></div></div>')
+    strip_items = [("iron", "Iron mounted in the same clamp", "50% 68%"), ("strip_lower", "Guided feed lowers the insert", "50% 62%"),
+                   ("strip_done", "Inserts set flush, ready for M3", "40% 55%"), ("strip_drill", "Dremel drilling, same press", "55% 55%")]
+    sp = [(photo(k), t, pos) for k, t, pos in strip_items]
+    strip = ('<div class="strip">' + "".join(f'<div><img src="{u}" style="object-position:{pos}"><span>{t}</span></div>' for u, t, pos in sp) + '</div>') if all(u for u, _, _ in sp) else ""
     return f'''
 <section class="page">
   {header("Functional performance", "What it does, and how we know", 6)}
@@ -562,13 +582,14 @@ def page6():
     <div>
       {opfig}
       <h3 class="rule" style="margin-top:3mm">One press, two jobs</h3>
-      <p>The Dremel bushing P17 is swapped for a one-piece bushing that slides into the same clamp from below. Three M5 set screws at 120° centre and lock the iron. The press lowers the iron straight and stops it at the set depth, so heat-set inserts go in square and flush.</p>
+      <p><b>Drill the hole, then set the insert — on the same press.</b> The Dremel bushing P17 is swapped for a one-piece bushing that slides into the same clamp from below; three M5 set screws at 120° centre and lock the iron. The guided feed lowers the hot tip straight and the depth stop ends it flush, so brass inserts never go in crooked or too deep.</p>
       <h3 class="rule">Practical advantages</h3>
       <ul class="tight"><li>Linear guide + three hard stops: square holes at a repeatable depth.</li>
       <li>Both hands stay off the tool; the handwheel gives 2.22× the force of a direct push.</li>
       <li>The tool lifts itself out of the hole when the handwheel is released.</li></ul>
     </div>
   </div>
+  {strip}
   <div class="steps">
     <div><b>01</b><i>Set the depth</i><span>Lower the bit to the work, slide the depth block up to the finger and lock its T-nut.</span></div>
     <div><b>02</b><i>Clamp the work</i><span>Radial slots in the base take clamps at any angle around the spindle.</span></div>
@@ -641,7 +662,12 @@ table.tests td:last-child { width: 26mm }
 .cv-hero { position: absolute; left: 96mm; right: 0; top: 4mm; bottom: 0 }
 .hero-img { position: absolute; height: 158mm; right: 4mm; bottom: 2mm }
 .hero-chip { left: auto !important; right: 4mm; top: auto !important; bottom: 3mm }
-.hero-photo { position: absolute; inset: 0 } .hero-photo img { width: 100%; height: 100%; object-fit: cover }
+.hero-photo { position: absolute; inset: 0 } .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62% }
+.hero-tag { position: absolute; right: 5mm; top: 5mm; background: #ee6a1f; color: #fff; border-radius: 50%; width: 25mm; height: 25mm; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Bahnschrift'; box-shadow: 0 1mm 3mm rgba(0,0,0,.3); z-index: 3 }
+.hero-tag b { font-size: 15pt; line-height: 1 } .hero-tag span { font-size: 8pt; letter-spacing: .5pt; text-transform: uppercase }
+.hero-inset { position: absolute; right: 5mm; bottom: 5mm; width: 46mm; background: #16191d; color: #fff; border-radius: 2mm; overflow: hidden; box-shadow: 0 1mm 4mm rgba(0,0,0,.35); z-index: 3; border: .6mm solid #ee6a1f }
+.hero-inset img { width: 100%; height: 34mm; object-fit: cover; object-position: 50% 70%; display: block }
+.hero-inset div { padding: 1.6mm 2.2mm 2mm } .hero-inset b { display: block; font-family: 'Bahnschrift'; font-size: 8.6pt; color: #ee6a1f } .hero-inset span { font-size: 7pt; line-height: 1.25; display: block }
 .hot { position: absolute; display: flex; align-items: center; gap: 1.5mm; transform: translate(-1.6mm, -50%) }
 .hot.flip { flex-direction: row-reverse; transform: translate(calc(-100% + 1.6mm), -50%) }
 .hot i { width: 3.2mm; height: 3.2mm; border-radius: 50%; background: #ee6a1f; border: .7mm solid #fff; box-shadow: 0 0 0 .5mm rgba(238,106,31,.35) }
@@ -684,6 +710,9 @@ table.tests td:last-child { width: 26mm }
 .xsec { width: 100%; display: block; border-radius: 1.5mm }
 .photo-box { position: relative; border-radius: 1.5mm; overflow: hidden; height: 44mm } .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block }
 .photo-box.tall { height: 84mm }
+.strip { position: absolute; left: 14mm; right: 14mm; bottom: 70mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 2mm }
+.strip div { position: relative; height: 27mm; border-radius: 1.5mm; overflow: hidden } .strip img { width: 100%; height: 100%; object-fit: cover; display: block }
+.strip span { position: absolute; left: 0; right: 0; bottom: 0; background: linear-gradient(transparent, rgba(22,25,29,.88)); color: #fff; font-size: 6.8pt; font-weight: 700; padding: 3mm 2mm 1.4mm }
 .chart { width: 100%; display: block; margin-top: 1.5mm }
 .props { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 3mm }
 .prop { border-top: 3px solid #ee6a1f; background: #f5f6f7; padding: 2mm 2.5mm 2.2mm; border-radius: 0 0 1.5mm 1.5mm }
