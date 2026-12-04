@@ -148,9 +148,13 @@ def header(kicker, title, num):
             f'<div class="pnum">{num:02d}</div></div>')
 
 
+REPO = "https://github.com/Happenedspice17/diseno-de-maquinas"
+REPO_SHORT = "github.com/Happenedspice17/diseno-de-maquinas"
+
+
 def footer(num):
     return (f'<div class="pf"><span><b>AXIS-60</b> &nbsp;Precision drill press for rotary tools · Team 3 · Machine Design · Universidad Panamericana</span>'
-            f'<span>{num} / 6</span></div>')
+            f'<span><a class="gh" href="{REPO}">{REPO_SHORT}</a> &nbsp;·&nbsp; {num} / 6</span></div>')
 
 
 # ================================================================== PAGE 1 — cover
@@ -193,6 +197,7 @@ def page1():
       <h1>AXIS<span>-</span>60</h1>
       <p class="lead">Turns a hand-held Dremel&nbsp;8250 into a true vertical drill press: 60&nbsp;mm of ball-guided travel, twin rack-and-pinion feed and a depth you can repeat hole after hole. Swap the Dremel for a soldering iron and the same press sets <b>brass heat-set inserts</b>.</p>
       <div class="team">Ian Carlo Olivares Chávez<br>Carlos Emiliano Escamilla Garibay<br>Manuel Harari López</div>
+      <a class="cv-gh" href="{REPO}"><b>CAD, drawings, video &amp; source files</b>{REPO_SHORT}</a>
     </div>
     <div class="cv-hero">{hero_html}{hots}</div>
   </div>
@@ -658,6 +663,9 @@ table.tests td:last-child { width: 26mm }
 .cv-left h1 { font-size: 50pt; line-height: .95; margin: 2mm 0 4mm; font-weight: 700; letter-spacing: -1pt }
 .cv-left h1 span { color: #ee6a1f }
 .lead { font-size: 10pt; color: #dfe3e8; line-height: 1.45 }
+.cv-gh { display: block; margin-top: 4mm; color: #ee6a1f; text-decoration: none; font-size: 7.6pt; border: .4mm solid #ee6a1f; border-radius: 1.5mm; padding: 1.6mm 2.6mm; width: max-content }
+.cv-gh b { display: block; color: #fff; font-size: 7pt; letter-spacing: .4pt; text-transform: uppercase; margin-bottom: .4mm }
+a.gh { color: #ee6a1f; text-decoration: none; font-weight: 600 }
 .team { margin-top: 10mm; font-size: 7.6pt; color: #9aa3ad; border-left: 2px solid #ee6a1f; padding-left: 3mm; line-height: 1.6 }
 .cv-hero { position: absolute; left: 96mm; right: 0; top: 4mm; bottom: 0 }
 .hero-img { position: absolute; height: 158mm; right: 4mm; bottom: 2mm }
