@@ -119,6 +119,20 @@ docs_fuente/    generadores del reporte, memoria, BOM, presentación y manual
 entregables/    todo lo que se entrega, ya generado
 insumos/        fotos reales y rúbricas del curso
 render/         visor three.js para los renders
+tools/          datos.py (datos en un comando) y mapa.py (genera MAPA.md)
+```
+
+### Datos y scripts
+
+`MAPA.md` es el mapa del repo (`python3 tools/mapa.py` lo regenera).
+
+```bash
+python3 tools/datos.py estado           # pendientes abiertos + entregables
+python3 tools/datos.py piezas           # piezas V3: tamaño y volumen
+python3 tools/datos.py interferencias   # barrido 0–60 mm
+python3 tools/datos.py rutas            # scripts con rutas /home/claude/... y su carpeta en el repo
+python3 tools/datos.py enlazar          # arma /home/claude/... con enlaces al repo para correr los scripts viejos
+python3 tools/datos.py catalogo         # regenera el catálogo
 ```
 
 Contexto técnico, coordenadas y reglas de diseño: [CLAUDE.md](CLAUDE.md).
@@ -137,7 +151,7 @@ python catalog/build_catalog.py   # → entregables/07_Catalogo/AXIS-60_Technica
 ```bash
 pip install cadquery trimesh manifold3d numpy pillow reportlab python-docx openpyxl playwright
 cd render && npm install && cd ..
-# antes, ajusta las rutas absolutas (ver CLAUDE.md)
+python3 tools/datos.py enlazar              # o ajusta las rutas absolutas (ver CLAUDE.md)
 python cad/v3/prensa_c2.py out/        # modelo V3
 python cad/v3/export.py                 # STL en orientación de impresión
 python cad/v3/sweep.py                  # interferencias en 7 posiciones
