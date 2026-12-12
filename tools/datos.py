@@ -3,13 +3,13 @@
 Cada comando hace la lectura completa en una llamada y imprime un resumen corto (o JSON con --json),
 para que Claude corra un comando en vez de abrir archivos uno por uno.
 
-    python tools/dm.py estado             # pendientes abiertos + entregables (archivos y tamaño)
-    python tools/dm.py piezas             # piezas de la V3: tamaño (mm) y volumen (cm3), de cad/v3/piezas_info.json
-    python tools/dm.py interferencias     # barrido 0-60 mm de cad/v3/interferencias_barrido.json
-    python tools/dm.py entregables 03     # archivos de una carpeta de entregables/ (prefijo o nombre)
-    python tools/dm.py rutas              # scripts que aún usan rutas /home/claude/... y a qué carpeta del repo van
-    python tools/dm.py enlazar            # crea en /home/claude la estructura que esperan esos scripts (enlaces)
-    python tools/dm.py catalogo           # regenera el catálogo AXIS-60 (catalog/build_catalog.py)
+    python3 tools/datos.py estado             # pendientes abiertos + entregables (archivos y tamaño)
+    python3 tools/datos.py piezas             # piezas de la V3: tamaño (mm) y volumen (cm3), de cad/v3/piezas_info.json
+    python3 tools/datos.py interferencias     # barrido 0-60 mm de cad/v3/interferencias_barrido.json
+    python3 tools/datos.py entregables 03     # archivos de una carpeta de entregables/ (prefijo o nombre)
+    python3 tools/datos.py rutas              # scripts que aún usan rutas /home/claude/... y a qué carpeta del repo van
+    python3 tools/datos.py enlazar            # crea en /home/claude la estructura que esperan esos scripts (enlaces)
+    python3 tools/datos.py catalogo           # regenera el catálogo AXIS-60 (catalog/build_catalog.py)
 """
 import argparse
 import json
@@ -156,7 +156,7 @@ def cmd_catalogo(a):
 
 
 def main():
-    p = argparse.ArgumentParser(prog="dm.py", description=__doc__.split("\n\n")[0])
+    p = argparse.ArgumentParser(prog="datos.py", description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     for nombre, fn, ayuda in [("estado", cmd_estado, "pendientes abiertos y entregables"),
                               ("piezas", cmd_piezas, "piezas de la V3 (tamaño y volumen)"),

@@ -14,14 +14,21 @@ Contexto para Claude Code. Léelo antes de tocar cualquier archivo.
 - Sin explicaciones salvo que escriba "EXPLICAR". Si ves un bug o riesgo grave, avísalo en una línea.
 - Si falta un dato clave, pregunta una sola cosa.
 
-## Datos: usar `tools/dm.py` primero
-Antes de abrir archivos a mano, corre el comando que ya da la respuesta (gasta muchos menos tokens):
-- Dónde va el proyecto: `python tools/dm.py estado` (pendientes abiertos + entregables).
-- Piezas V3 (tamaño, volumen): `python tools/dm.py piezas` · interferencias del barrido: `python tools/dm.py interferencias`.
-- Archivos de un entregable: `python tools/dm.py entregables 03`.
-- Rutas absolutas: `python tools/dm.py rutas` para verlas; `python tools/dm.py enlazar` para armar `/home/claude/...` con enlaces al repo y correr los scripts sin editarlos.
-- Catálogo: `python tools/dm.py catalogo`.
-Todos aceptan `--json`. Si algo se repite y no está, agrégalo como subcomando de `dm.py`, no como script suelto.
+## Rutas: lee MAPA.md antes de explorar
+`MAPA.md` es el mapa del repo (una línea por carpeta). Detalle de una carpeta: `python3 tools/mapa.py <carpeta>`. No recorras el repo con find/ls ni leas archivos que la ruta no pide. Tras crear, mover o borrar archivos corre `python3 tools/mapa.py` y sube `MAPA.md`. Si una tarea se repite y no tiene ruta, agrégala a la tabla de abajo.
+
+## Datos: scripts primero
+Todo dato que entra o sale va por `python3 tools/datos.py`. No abras JSON, PENDIENTES ni carpetas de `entregables/` a mano si un comando ya da la respuesta. Si una operación se repite y no hay script, agrégala como subcomando de `tools/datos.py`, a la tabla y a `tools/README.md`. Todos aceptan `--json`. Estándar: `plantilla-proyectos` (ESTANDAR.md).
+
+| Pide | Haz |
+|---|---|
+| ¿Dónde está algo? | `MAPA.md` → `python3 tools/mapa.py <carpeta>` |
+| ¿Cómo va el proyecto? | `python3 tools/datos.py estado` (pendientes abiertos + entregables) |
+| Piezas V3 (tamaño, volumen) | `python3 tools/datos.py piezas` |
+| ¿Algo choca en el barrido 0–60 mm? | `python3 tools/datos.py interferencias` |
+| Archivos de un entregable | `python3 tools/datos.py entregables 03` |
+| Correr un script viejo con rutas `/home/claude/...` | `python3 tools/datos.py rutas` para verlas · `python3 tools/datos.py enlazar` para armar los enlaces |
+| Regenerar el catálogo | `python3 tools/datos.py catalogo` |
 
 ## Versiones
 | Versión | Qué es | Estado |
