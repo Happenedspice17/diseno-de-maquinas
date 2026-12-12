@@ -14,6 +14,15 @@ Contexto para Claude Code. Léelo antes de tocar cualquier archivo.
 - Sin explicaciones salvo que escriba "EXPLICAR". Si ves un bug o riesgo grave, avísalo en una línea.
 - Si falta un dato clave, pregunta una sola cosa.
 
+## Datos: usar `tools/dm.py` primero
+Antes de abrir archivos a mano, corre el comando que ya da la respuesta (gasta muchos menos tokens):
+- Dónde va el proyecto: `python tools/dm.py estado` (pendientes abiertos + entregables).
+- Piezas V3 (tamaño, volumen): `python tools/dm.py piezas` · interferencias del barrido: `python tools/dm.py interferencias`.
+- Archivos de un entregable: `python tools/dm.py entregables 03`.
+- Rutas absolutas: `python tools/dm.py rutas` para verlas; `python tools/dm.py enlazar` para armar `/home/claude/...` con enlaces al repo y correr los scripts sin editarlos.
+- Catálogo: `python tools/dm.py catalogo`.
+Todos aceptan `--json`. Si algo se repite y no está, agrégalo como subcomando de `dm.py`, no como script suelto.
+
 ## Versiones
 | Versión | Qué es | Estado |
 |---|---|---|
