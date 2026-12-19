@@ -10,6 +10,7 @@ para que Claude corra un comando en vez de abrir archivos uno por uno.
     python3 tools/datos.py rutas              # scripts que aún usan rutas /home/claude/... y a qué carpeta del repo van
     python3 tools/datos.py enlazar            # crea en /home/claude la estructura que esperan esos scripts (enlaces)
     python3 tools/datos.py catalogo           # regenera el catálogo AXIS-60 (catalog/build_catalog.py)
+    python3 tools/datos.py revisar            # rutas citadas en CLAUDE.md existen + barrido sin choques nuevos (sale 1 si falla)
 """
 import argparse
 import json
@@ -155,13 +156,32 @@ def cmd_catalogo(a):
     sys.exit(res.returncode)
 
 
+TOPE = {("dedo_tope", "bloque_tope")}  # el tope de profundidad: su contacto en z40-60 es esperado
+
+
+def cmd_revisar(a):
+    fallas = []
+    texto = (RAIZ / "CLAUDE.md").read_text(encoding="utf-8")
+    for ruta in sorted(set(re.findall(r"`((?:cad|catalog|docs|docs_fuente|render|entregables|insumos|tools)/[^`\s<>]*)`", texto))):
+        if not (RAIZ / ruta).exists():
+            fallas.append(f"CLAUDE.md cita {ruta} y no existe")
+    d = json.loads((V3 / "interferencias_barrido.json").read_text(encoding="utf-8"))
+    for z, v in d.items():
+        for p1, p2, vol in v:
+            if (p1, p2) not in TOPE and (p2, p1) not in TOPE:
+                fallas.append(f"choque nuevo en {z}: {p1} con {p2} {vol} mm3")
+    salida({"ok": not fallas, "fallas": fallas}, a.json, "\n".join(fallas) or "OK: rutas de CLAUDE.md y barrido sin choques nuevos")
+    sys.exit(1 if fallas else 0)
+
+
 def main():
     p = argparse.ArgumentParser(prog="datos.py", description=__doc__.split("\n\n")[0])
     sub = p.add_subparsers(dest="cmd", required=True)
     for nombre, fn, ayuda in [("estado", cmd_estado, "pendientes abiertos y entregables"),
                               ("piezas", cmd_piezas, "piezas de la V3 (tamaño y volumen)"),
                               ("interferencias", cmd_interferencias, "barrido de interferencias 0-60 mm"),
-                              ("rutas", cmd_rutas, "scripts con rutas /home/claude/... y su carpeta en el repo")]:
+                              ("rutas", cmd_rutas, "scripts con rutas /home/claude/... y su carpeta en el repo"),
+                              ("revisar", cmd_revisar, "rutas de CLAUDE.md y barrido sin choques nuevos")]:
         s = sub.add_parser(nombre, help=ayuda)
         s.add_argument("--json", action="store_true")
         s.set_defaults(fn=fn)
