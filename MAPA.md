@@ -1,11 +1,11 @@
 # Mapa del repo
 
 Generado por `python3 tools/mapa.py`. No editar a mano.
-Claude: lee esto antes de explorar; detalle de una carpeta con `python3 tools/mapa.py <carpeta>`.
+Claude: lee esto antes de explorar. Carpeta: `mapa.py <carpeta>` · archivo: `mapa.py <archivo>` · `mapa.py def <nombre>` · `mapa.py usa <texto>`.
 
 | Carpeta | Archivos | Qué hay |
 |---|--:|---|
-| `./` | 219 | raíz: CLAUDE.md, README.md |
+| `./` | 220 | raíz: CLAUDE.md, README.md |
 | `cad/` | 39 |  |
 | `cad/catalogo/` | 4 | build_catalog.py, molded.py, proj.json … |
 | `cad/cautin/` | 10 | buje_cautin.py, buje_cautin_v1_realce.py, buje_cautin_v2_collarin.py … |
