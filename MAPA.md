@@ -5,19 +5,20 @@ Claude: lee esto antes de explorar. Carpeta: `mapa.py <carpeta>` · archivo: `ma
 
 | Carpeta | Archivos | Qué hay |
 |---|--:|---|
-| `./` | 220 | raíz: CLAUDE.md, README.md |
-| `cad/` | 39 |  |
+| `./` | 226 | raíz: CLAUDE.md, README.md |
+| [cad/](cad/README.md) | 40 | CAD en CadQuery: v3/ prototipo final (prensa_c2.py), v4/ industrial en metal, cautin/ buje del cautín, catalog |
 | `cad/catalogo/` | 4 | build_catalog.py, molded.py, proj.json … |
 | `cad/cautin/` | 10 | buje_cautin.py, buje_cautin_v1_realce.py, buje_cautin_v2_collarin.py … |
 | `cad/referencia/` | 9 | 01_socket_perfil_2020.stl, 02_soporte_perfil_MGN12H.stl, 03_deslizador.stl … |
 | `cad/v3/` | 12 | buje_stl.py, check.py, export.py … |
 | `cad/v4/` | 4 | check_v4.py, export_v4.py, interferencias_v4.json … |
-| `catalog/` | 25 | build_catalog.py, catalog.html |
+| [catalog/](catalog/README.md) | 26 | Catálogo técnico AXIS-60 vigente: build_catalog.py genera catalog.html y el PDF de entregables/07_Catalogo/ |
 | `catalog/img/` | 15 | base_photo.jpg, cover.png, dremel_photo.jpg … |
 | `catalog/photos/` | 8 | base.jpg, hero.jpg, insert.jpg … |
-| `docs/` | 22 | ESPECIFICACIONES.md, GUIA_VIDEO.md, HISTORIA.md … |
+| `docs/` | 23 | ESPECIFICACIONES.md, GUIA_VIDEO.md, HISTORIA.md … |
+| `docs/assets/` | 1 | banner.svg |
 | `docs/img/` | 18 | banner.png, cautin.png, engrane.png … |
-| `docs_fuente/` | 7 |  |
+| [docs_fuente/](docs_fuente/README.md) | 8 | Generadores de documentos: reporte/, memoria/ (memoria de cálculo y BOM), manual/, presentacion/, video/ |
 | `docs_fuente/manual/` | 2 | man_img.py, manual2.py |
 | `docs_fuente/memoria/` | 2 | bom.py, memo.py |
 | `docs_fuente/presentacion/` | 1 | build.js |
@@ -33,9 +34,9 @@ Claude: lee esto antes de explorar. Carpeta: `mapa.py <carpeta>` · archivo: `ma
 | `entregables/07_Catalogo/` | 12 | AXIS-60_Technical_Catalog_Team3.pdf |
 | `entregables/08_Video/` | 1 | AXIS-60_Promo_20s.mp4 |
 | `entregables/STEP_engrane_cremallera/` | 2 | cremallera_m3_11d.step, pinon_z18_m3.step |
-| `insumos/` | 13 | prompt_rediseno_original.txt |
+| [insumos/](insumos/README.md) | 14 | Insumos del curso: fotos reales, videos del prototipo, rúbricas y el prompt original del rediseño |
 | `insumos/fotos/` | 4 | buje_cautin_real.jpg, cautin_908S_producto.jpg, concepto_previo_CAD.jpg … |
 | `insumos/rubricas/` | 3 | Formato_reporte_avance.docx, Rubrica_avances.docx, Rubrica_catalogo_final.txt |
 | `insumos/videos/` | 5 | video1.mp4, video2.mp4, video3.mp4 … |
-| `render/` | 5 | cat.html, index.html, package.json … |
+| [render/](render/README.md) | 6 | Visor three.js para renders headless (shot.js, shot_cat.js); requiere npm install aquí |
 | [tools/](tools/README.md) | 3 | Herramientas de datos |

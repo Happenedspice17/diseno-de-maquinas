@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111114"/><stop offset="1" stop-color="#2a2a31"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="300" rx="24" fill="url(#g)"/>
+  <g fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round" stroke-opacity="0.55">
+    <path d="M960 260h200"/>
+    <path d="M1120 260V40"/>
+    <path d="M1000 60h120M1000 60v130h60V60"/>
+    <path d="M1030 190v40"/>
+  </g>
+  <g fill="none" stroke="#f97316" stroke-width="3" stroke-opacity="0.35">
+    <path d="M1080 80v100" stroke-dasharray="6 8"/>
+  </g>
+  <text x="70" y="140" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#f8fafc">AXIS<tspan fill="#f97316">-</tspan>60</text>
+  <text x="72" y="195" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="28" fill="#fdba74">Prensa de precisión para Dremel · taladra y pone insertos</text>
+  <text x="72" y="240" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#a1a1aa">Equipo 3 · Diseño de Máquinas · Universidad Panamericana · Otoño 2026</text>
+</svg>
