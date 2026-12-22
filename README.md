@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/img/banner.png" alt="AXIS-60 — Precision bench drill press for rotary tools" width="100%">
+  <img src="docs/assets/banner.svg" alt="AXIS-60 · Prensa de precisión para Dremel" width="100%">
 </p>
 
 <h1 align="center">AXIS-60 · Prensa de precisión para Dremel</h1>
@@ -9,9 +9,33 @@
   Ian Carlo Olivares Chávez · Carlos Emiliano Escamilla Garibay · Manuel Harari López
 </p>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/estado-terminado%20·%20otoño%202026-2ea44f?style=for-the-badge" alt="Estado: terminado">
+  <img src="https://img.shields.io/badge/CAD-CadQuery%20·%20Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="CAD en CadQuery y Python">
+  <img src="https://img.shields.io/badge/prototipo-PLA%20·%20Bambu%20A2L-f97316?style=for-the-badge" alt="Prototipo en PLA">
+  <img src="https://img.shields.io/badge/método-Shigley-555?style=for-the-badge" alt="Método Shigley">
+</p>
+
+<p align="center">
+  <img src="docs/img/banner.png" alt="AXIS-60 — prototipo taladrando con un Dremel 8250" width="100%">
+</p>
+
 ---
 
+> ✅ **Proyecto terminado.** Semestre de otoño 2026 cerrado: la V3 se imprimió y funciona (taladra y pone insertos), la V4 industrial se presentó el 26/11/2026 y el catálogo técnico es la entrega final. El repo queda como archivo del proyecto.
+
 Prensa de banco con **dos trabajos en una sola máquina**: con un **Dremel 8250** taladra, y con un **cautín** instala **insertos de latón** (heat-set inserts) en piezas impresas, derechos y al ras. Tiene **60 mm de carrera** sobre un riel de bolas, avanza con un **doble piñón–cremallera**, lleva un **tope de profundidad** y la base va **rellena de cemento** para darle estabilidad.
+
+## 📑 Índice
+- [Una prensa, dos trabajos](#-una-prensa-dos-trabajos)
+- [Lo más importante (un clic)](#-lo-más-importante-un-clic)
+- [Vista previa del catálogo](#-vista-previa-del-catálogo)
+- [Números clave](#️-números-clave)
+- [Las 4 versiones](#-las-4-versiones)
+- [Detalles](#-detalles)
+- [Documentos de texto](#-documentos-de-texto)
+- [Para Claude y otras IAs](#-para-claude-y-otras-ias)
+- [Licencia](#-licencia)
 
 ## 🔁 Una prensa, dos trabajos
 
@@ -80,7 +104,7 @@ Prensa de banco con **dos trabajos en una sola máquina**: con un **Dremel 8250*
   <tr>
     <td align="center" width="25%"><img src="docs/img/v1.png" width="190"><br><b>V1</b> · Concepto<br><sub>Solo en computadora</sub></td>
     <td align="center" width="25%"><img src="docs/img/v2.png" width="190"><br><b>V2</b> · Palanca<br><sub>Se imprimió y falló</sub></td>
-    <td align="center" width="25%"><img src="docs/img/v3.png" width="190"><br><b>V3</b> · Piñón–cremallera<br><sub><b>Prototipo actual</b> (PLA)</sub></td>
+    <td align="center" width="25%"><img src="docs/img/v3.png" width="190"><br><b>V3</b> · Piñón–cremallera<br><sub><b>Prototipo final</b> (PLA)</sub></td>
     <td align="center" width="25%"><img src="docs/img/v4.png" width="190"><br><b>V4</b> · Industrial<br><sub>En metal, solo CAD</sub></td>
   </tr>
 </table>
@@ -103,6 +127,13 @@ Por qué se cambió cada cosa: [docs/HISTORIA.md](docs/HISTORIA.md)
 - [Especificaciones y cálculos clave](docs/ESPECIFICACIONES.md)
 - [Historia del diseño](docs/HISTORIA.md)
 - [Guion para el video](docs/GUIA_VIDEO.md)
+- [Pendientes que quedaron abiertos](docs/PENDIENTES.md)
+
+## 🤖 Para Claude y otras IAs
+Lee [`CLAUDE.md`](CLAUDE.md) (coordenadas, reglas de diseño y tabla "Pide → Haz") y [`MAPA.md`](MAPA.md) antes de explorar. Los datos salen por `python3 tools/datos.py` (`estado`, `piezas`, `interferencias`, `entregables`, `catalogo`); antes de mergear, `python3 tools/datos.py revisar` debe salir 0.
+
+## 📄 Licencia
+Proyecto escolar sin licencia de código abierto: todos los derechos reservados © 2026 Equipo 3 (Ian Carlo Olivares Chávez, Carlos Emiliano Escamilla Garibay, Manuel Harari López).
 
 ---
 
@@ -153,7 +184,7 @@ pip install cadquery trimesh manifold3d numpy pillow reportlab python-docx openp
 cd render && npm install && cd ..
 python3 tools/datos.py enlazar              # o ajusta las rutas absolutas (ver CLAUDE.md)
 python cad/v3/prensa_c2.py out/        # modelo V3
-python cad/v3/export.py                 # STL en orientación de impresión
+python cad/v3/export.py out/stl         # STL en orientación de impresión
 python cad/v3/sweep.py                  # interferencias en 7 posiciones
 python cad/cautin/buje_cautin.py 21.0 buje.stl
 ```
