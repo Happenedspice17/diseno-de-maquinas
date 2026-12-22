@@ -14,7 +14,8 @@ Charles no revisa GitHub: lo que entregues es lo que queda. Por eso:
 - **Cierra con el siguiente paso:** al reportar, di qué sigue; si es reversible y está dentro del repo, hazlo.
 
 ## Respuestas
-- Directas y cortas, sin preámbulo ni resumen final. Sin explicaciones salvo que escriba "EXPLICAR"; un bug o riesgo grave, en una línea.
+- Respuestas a Charles: directas y cortas, sin preámbulo ni resumen final. Sin explicaciones salvo que escriba "EXPLICAR"; un bug o riesgo grave, en una línea.
+- README, catálogo y docs: completos y profesionales, para quien los lea.
 - Código en el chat: solo el bloque cambiado con 1–2 líneas de contexto.
 
 ## Pide → Haz
